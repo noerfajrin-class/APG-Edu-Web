@@ -165,7 +165,7 @@ document.addEventListener("DOMContentLoaded", function () {
             </a>
           </div>
           <span class="navbar-text text-light small d-none d-md-inline">
-            Logika & Pemrograman Komputer (Bahasa C)
+           Noer Fajrin
           </span>
         </div>
       </nav>
