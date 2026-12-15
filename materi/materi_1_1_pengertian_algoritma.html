@@ -16,7 +16,7 @@
   <div class="d-flex">
     <aside id="app-sidebar" class="sidebar-wrapper d-none d-lg-block"></aside>
 
-    <!-- Konten Materi & 3D (Sesuai Wireframe Tengah) -->
+    <!-- Konten Materi & 3D -->
     <main class="flex-grow-1 p-4">
       <div class="container-fluid" style="max-width: 1050px;">
         
@@ -27,9 +27,31 @@
             <h3 class="fw-bold">1.1 Pengertian Algoritma</h3>
             <hr>
             <p><strong>Algoritma</strong> adalah urutan langkah-langkah logis dan sistematis yang disusun untuk menyelesaikan suatu masalah tertentu.</p>
-            <p>Dalam pemrograman komputer, sebuah algoritma bekerja dengan menerima masukan (<strong>Input</strong>), melakukan serangkaian tahapan pemrosesan (<strong>Process</strong>), dan menghasilkan keluaran yang diharapkan (<strong>Output</strong>).</p>
-            <div class="alert alert-light border small mb-0">
-              <strong>Analogi Sederhana:</strong> Resep masakan adalah bentuk algoritma dalam kehidupan sehari-hari—memiliki bahan (input), langkah memasak berurutan (proses), dan hidangan jadi (output).
+            
+            <div class="row g-3 mt-1">
+              <div class="col-md-7">
+                <div class="alert alert-light border h-100 mb-0">
+                  <h6 class="fw-bold text-primary"><i class="bi bi-cup-straw me-1"></i>Studi Kasus Klasik: Menukar Isi Dua Gelas</h6>
+                  <p class="small mb-2">Diketahui <strong>Gelas A</strong> berisi air biru (sirup) dan <strong>Gelas B</strong> berisi air oranye (jeruk). Untuk memindahkan atau menukar isi kedua gelas tanpa tercampur, diperlukan <strong>Gelas C</strong> sebagai penampung sementara.</p>
+                  <ol class="small mb-0">
+                    <li>Tuangkan air dari <strong>Gelas A</strong> ke <strong>Gelas C</strong> (sementara).</li>
+                    <li>Tuangkan air dari <strong>Gelas B</strong> ke <strong>Gelas A</strong>.</li>
+                    <li>Tuangkan air dari <strong>Gelas C</strong> ke <strong>Gelas B</strong>.</li>
+                  </ol>
+                </div>
+              </div>
+              <div class="col-md-5">
+                <div class="bg-dark text-light p-3 rounded h-100 d-flex flex-column justify-content-center">
+                  <div class="small text-info fw-bold mb-2"><i class="bi bi-code-slash me-1"></i>Implementasi Logika di Bahasa C:</div>
+                  <pre class="mb-0 small" style="color: #e2e8f0;"><code>int gelasA = 10; // Air Biru
+int gelasB = 20; // Air Oranye
+int gelasC;      // Penampung Sementara
+
+gelasC = gelasA; // Langkah 1
+gelasA = gelasB; // Langkah 2
+gelasB = gelasC; // Langkah 3</code></pre>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -44,15 +66,51 @@
           </a>
         </div>
 
-        <!-- Bagian Bawah: Simulasi 3D -->
+        <!-- Bagian Bawah: Simulasi 3D & Input Instruksi -->
         <div class="card border-0 shadow-sm mt-3">
-          <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
-            <span class="fw-bold"><i class="bi bi-cube text-primary me-2"></i>Simulasi 3D: Alur Input → Proses → Output</span>
-            <button class="btn btn-primary btn-sm" onclick="kirimPaketData()"><i class="bi bi-play-fill"></i> Jalankan Alur Data</button>
+          <div class="card-header bg-white py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span class="fw-bold"><i class="bi bi-cube text-primary me-2"></i>Simulasi 3D Interaktif: Gelas A, B, dan C</span>
+            <div class="d-flex gap-2">
+              <button class="btn btn-outline-primary btn-sm" onclick="jalankanSatuLangkah()">
+                <i class="bi bi-skip-forward-fill"></i> Step-by-Step
+              </button>
+              <button class="btn btn-secondary btn-sm" onclick="resetGelas()">
+                <i class="bi bi-arrow-counterclockwise"></i> Reset
+              </button>
+            </div>
           </div>
+
           <div class="card-body">
+            <!-- KOTAK INPUT INSTRUKSI BAHASA ALAMI -->
+            <div class="p-3 mb-3 rounded" style="background: #eef2ff; border: 1px solid #c7d2fe;">
+              <label class="form-label fw-bold text-primary small mb-1">
+                <i class="bi bi-stars me-1"></i>Ketik Instruksi Algoritma Anda di Sini:
+              </label>
+              <div class="input-group">
+                <input type="text" id="inputInstruksi" class="form-control" 
+                  placeholder='Contoh: contohkan cara memindahkan air dari gelas a ke gelas b'
+                  value="contohkan cara memindahkan air dari gelas a ke gelas b"
+                  onkeypress="if(event.key === 'Enter') prosesInstruksi()">
+                <button class="btn btn-primary fw-semibold" type="button" onclick="prosesInstruksi()">
+                  <i class="bi bi-play-fill"></i> Jalankan Instruksi
+                </button>
+              </div>
+              <div class="mt-2 d-flex flex-wrap gap-1">
+                <span class="small text-muted me-1">Coba klik contoh cepat:</span>
+                <button class="btn btn-outline-secondary btn-sm py-0 px-2" style="font-size: 0.75rem;" onclick="isiContoh('contohkan cara memindahkan air dari gelas a ke gelas b')">Tukar Gelas A & B</button>
+                <button class="btn btn-outline-secondary btn-sm py-0 px-2" style="font-size: 0.75rem;" onclick="isiContoh('tuang air dari gelas a ke gelas c')">Tuang A ke C</button>
+                <button class="btn btn-outline-secondary btn-sm py-0 px-2" style="font-size: 0.75rem;" onclick="isiContoh('tuang air dari gelas b ke gelas a')">Tuang B ke A</button>
+                <button class="btn btn-outline-secondary btn-sm py-0 px-2" style="font-size: 0.75rem;" onclick="isiContoh('tuang air dari gelas c ke gelas b')">Tuang C ke B</button>
+              </div>
+            </div>
+
+            <!-- Kanvas 3D -->
             <div id="canvas-3d"></div>
-            <p id="info3d" class="small text-muted mt-2 mb-0 text-center">Klik tombol <strong>Jalankan Alur Data</strong> untuk melihat bola data bergerak melewati tahap Input (Biru), Proses (Kuning), dan Output (Hijau).</p>
+
+            <!-- Kotak Status & Narasi -->
+            <div id="info3d" class="alert alert-primary mt-3 mb-0 py-2 small text-center fw-semibold">
+              Kondisi Awal: Gelas A berisi Air Biru, Gelas B berisi Air Oranye, dan Gelas C Kosong. Tekan <strong>Jalankan Instruksi</strong>!
+            </div>
           </div>
         </div>
 
@@ -63,7 +121,9 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../js/layout.js"></script>
   <script>
-    // Simulasi 3D Input -> Proses -> Output
+    // =========================================================================
+    // SIMULASI 3D: MENUKAR ISI GELAS A & B DENGAN GELAS C + PARSER INSTRUKSI
+    // =========================================================================
     const container = document.getElementById('canvas-3d');
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
@@ -71,57 +131,267 @@
     renderer.setSize(container.clientWidth, container.clientHeight);
     container.appendChild(renderer.domElement);
 
-    scene.add(new THREE.AmbientLight(0xffffff, 0.8));
-    const dirLight = new THREE.DirectionalLight(0xffffff, 0.8);
-    dirLight.position.set(5, 10, 7);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+    const dirLight = new THREE.DirectionalLight(0xffffff, 0.9);
+    dirLight.position.set(5, 12, 8);
     scene.add(dirLight);
 
-    // 3 Stasiun (Input, Proses, Output)
-    const buatStasiun = (x, warna) => {
-      const box = new THREE.Mesh(
-        new THREE.BoxGeometry(1.8, 1.8, 1.8),
-        new THREE.MeshStandardMaterial({ color: warna, wireframe: true })
-      );
-      box.position.set(x, 0, 0);
-      scene.add(box);
-      return box;
-    };
-    buatStasiun(-4, 0x38bdf8); // Input
-    const mesinProses = buatStasiun(0, 0xfbbf24);  // Proses
-    buatStasiun(4, 0x34d399);  // Output
+    const gridHelper = new THREE.GridHelper(16, 16, 0x334155, 0x1e293b);
+    gridHelper.position.y = -1.6;
+    scene.add(gridHelper);
 
-    // Bola Data
-    const bola = new THREE.Mesh(
-      new THREE.SphereGeometry(0.55, 32, 32),
-      new THREE.MeshStandardMaterial({ color: 0x38bdf8 })
-    );
-    bola.position.set(-4, 0, 0);
-    scene.add(bola);
+    camera.position.set(0, 2.6, 10.5);
+    camera.lookAt(0, 0.2, 0);
 
-    camera.position.set(0, 2, 10);
-    camera.lookAt(0, 0, 0);
+    function buatLabelGelas(judul, subjudul) {
+      const canvas = document.createElement('canvas');
+      canvas.width = 256;
+      canvas.height = 128;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 34px Arial';
+      ctx.textAlign = 'center';
+      ctx.fillText(judul, 128, 50);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '24px Arial';
+      ctx.fillText(subjudul, 128, 88);
 
-    let berjalan = false;
-    function kirimPaketData() {
-      bola.position.x = -4;
-      bola.material.color.setHex(0x38bdf8);
-      berjalan = true;
+      const texture = new THREE.CanvasTexture(canvas);
+      const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: texture }));
+      sprite.scale.set(2.6, 1.3, 1);
+      return sprite;
     }
+
+    function buatGelas3D(posX, judul, subjudul, warnaAir) {
+      const group = new THREE.Group();
+      group.position.set(posX, -0.3, 0);
+
+      const glassGeo = new THREE.CylinderGeometry(0.95, 0.8, 2.5, 32, 1, true);
+      const glassMat = new THREE.MeshPhysicalMaterial({
+        color: 0xe2e8f0, transparent: true, opacity: 0.35, roughness: 0.1, side: THREE.DoubleSide
+      });
+      group.add(new THREE.Mesh(glassGeo, glassMat));
+
+      const baseMesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.8, 0.8, 0.1, 32),
+        new THREE.MeshStandardMaterial({ color: 0x94a3b8 })
+      );
+      baseMesh.position.y = -1.25;
+      group.add(baseMesh);
+
+      const liquidMesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.86, 0.76, 1.9, 32),
+        new THREE.MeshStandardMaterial({ color: warnaAir || 0x38bdf8, transparent: true, opacity: 0.88, roughness: 0.2 })
+      );
+      liquidMesh.position.y = -0.25;
+      liquidMesh.visible = warnaAir !== null;
+      group.add(liquidMesh);
+
+      const label = buatLabelGelas(judul, subjudul);
+      label.position.set(0, 2.0, 0);
+      group.add(label);
+
+      scene.add(group);
+      return {
+        group,
+        liquidMesh,
+        posAwalX: posX,
+        nama: judul,
+        isiWarna: warnaAir // null = kosong
+      };
+    }
+
+    const WARNA_BIRU = 0x0ea5e9;
+    const WARNA_ORANYE = 0xf97316;
+
+    const gelasMap = {
+      a: buatGelas3D(-3.6, "GELAS A", "(Air Biru)", WARNA_BIRU),
+      b: buatGelas3D(0, "GELAS B", "(Air Oranye)", WARNA_ORANYE),
+      c: buatGelas3D(3.6, "GELAS C", "(Sementara)", null)
+    };
+
+    const streamMesh = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.08, 0.08, 2.2, 16),
+      new THREE.MeshStandardMaterial({ color: WARNA_BIRU })
+    );
+    streamMesh.visible = false;
+    scene.add(streamMesh);
+
+    let langkahSaatIni = 0;
+    let sedangAnimasi = false;
+
+    function tidur(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+
+    async function animasiTuang(sumber, tujuan, pesanLangkah) {
+      if (sumber.isiWarna === null) {
+        document.getElementById('info3d').innerHTML = `<span class="text-danger">Gagal:</span> <strong>${sumber.nama}</strong> sedang kosong, tidak ada air yang bisa dituang!`;
+        return;
+      }
+      if (tujuan.isiWarna !== null) {
+        document.getElementById('info3d').innerHTML = `<span class="text-danger">Peringatan Logika:</span> <strong>${tujuan.nama}</strong> masih terisi air! Jika dituang langsung, air akan tercampur. Gunakan <strong>Gelas C</strong> yang kosong terlebih dahulu.`;
+        return;
+      }
+
+      sedangAnimasi = true;
+      const warnaCairan = sumber.isiWarna;
+      document.getElementById('info3d').innerHTML = pesanLangkah;
+
+      const arah = sumber.posAwalX < tujuan.posAwalX ? -1 : 1;
+      const targetX = tujuan.posAwalX + (arah * 1.15);
+      const targetY = 1.9;
+      const targetRotZ = arah * (Math.PI / 3.2);
+
+      const frames = 28;
+      for (let f = 1; f <= frames; f++) {
+        const t = f / frames;
+        sumber.group.position.x = sumber.posAwalX + (targetX - sumber.posAwalX) * t;
+        sumber.group.position.y = -0.3 + (targetY - (-0.3)) * t;
+        sumber.group.rotation.z = targetRotZ * t;
+        await tidur(15);
+      }
+
+      streamMesh.material.color.setHex(warnaCairan);
+      streamMesh.position.set(tujuan.posAwalX, 0.7, 0);
+      streamMesh.visible = true;
+
+      tujuan.liquidMesh.material.color.setHex(warnaCairan);
+      tujuan.liquidMesh.visible = true;
+
+      for (let f = 1; f <= 30; f++) {
+        const t = f / 30;
+        sumber.liquidMesh.scale.y = Math.max(0.01, 1 - t);
+        sumber.liquidMesh.position.y = -1.2 + (0.95 * (1 - t));
+        tujuan.liquidMesh.scale.y = Math.max(0.05, t);
+        tujuan.liquidMesh.position.y = -1.2 + (0.95 * t);
+        await tidur(18);
+      }
+
+      // Perbarui status logis isi gelas
+      tujuan.isiWarna = warnaCairan;
+      sumber.isiWarna = null;
+
+      sumber.liquidMesh.visible = false;
+      sumber.liquidMesh.scale.y = 1;
+      sumber.liquidMesh.position.y = -0.25;
+      streamMesh.visible = false;
+
+      for (let f = 1; f <= frames; f++) {
+        const t = f / frames;
+        sumber.group.position.x = targetX + (sumber.posAwalX - targetX) * t;
+        sumber.group.position.y = targetY + (-0.3 - targetY) * t;
+        sumber.group.rotation.z = targetRotZ * (1 - t);
+        await tidur(15);
+      }
+
+      sedangAnimasi = false;
+    }
+
+    // --- PARSER INSTRUKSI BAHASA ALAMI ---
+    function isiContoh(teks) {
+      document.getElementById('inputInstruksi').value = teks;
+      prosesInstruksi();
+    }
+
+    async function prosesInstruksi() {
+      if (sedangAnimasi) return;
+      const teks = document.getElementById('inputInstruksi').value.toLowerCase().trim();
+      if (!teks) return;
+
+      // Deteksi pola perintah "dari gelas X ke gelas Y" atau "tuang X ke Y"
+      const matchDariKe = teks.match(/(?:dari\s+)?(?:gelas\s+)?([abc])\s+(?:ke|menuju|->)\s+(?:gelas\s+)?([abc])/);
+
+      // Jika perintah meminta memindahkan/menukar A dan B secara keseluruhan
+      if (teks.includes("tukar") || (matchDariKe && matchDariKe[1] === 'a' && matchDariKe[2] === 'b' && (teks.includes("pindah") || teks.includes("contoh")))) {
+        resetGelas();
+        await tidur(200);
+        document.getElementById('info3d').innerHTML = "<strong>AI Parser:</strong> Karena Gelas A dan Gelas B sama-sama terisi, sistem otomatis menggunakan <strong>Gelas C</strong> sebagai penampung sementara...";
+        await tidur(900);
+        await jalankanSimulasiOtomatis();
+        return;
+      }
+
+      // Jika perintah spesifik satu langkah (misal: "tuang gelas a ke gelas c")
+      if (matchDariKe) {
+        const asal = matchDariKe[1];
+        const tujuan = matchDariKe[2];
+        if (asal === tujuan) {
+          document.getElementById('info3d').innerHTML = "Gelas asal dan gelas tujuan sama.";
+          return;
+        }
+        await animasiTuang(
+          gelasMap[asal],
+          gelasMap[tujuan],
+          `Menjalankan instruksi: Menuang air dari <strong>Gelas ${asal.toUpperCase()}</strong> ke <strong>Gelas ${tujuan.toUpperCase()}</strong>.`
+        );
+        return;
+      }
+
+      // Jika perintah menyebutkan reset/ulang
+      if (teks.includes("reset") || teks.includes("ulang") || teks.includes("awal")) {
+        resetGelas();
+        return;
+      }
+
+      document.getElementById('info3d').innerHTML = `Instruksi tidak dikenali. Coba ketik: <em>"contohkan cara memindahkan air dari gelas a ke gelas b"</em> atau <em>"tuang gelas a ke gelas c"</em>.`;
+    }
+
+    async function jalankanSatuLangkah() {
+      if (sedangAnimasi) return;
+      if (langkahSaatIni === 0) {
+        await animasiTuang(gelasMap.a, gelasMap.c, "<strong>Langkah 1:</strong> Tuangkan air biru dari <strong>Gelas A</strong> ke <strong>Gelas C</strong> (penampung sementara).");
+        langkahSaatIni = 1;
+      } else if (langkahSaatIni === 1) {
+        await animasiTuang(gelasMap.b, gelasMap.a, "<strong>Langkah 2:</strong> Tuangkan air oranye dari <strong>Gelas B</strong> ke <strong>Gelas A</strong> yang sudah kosong.");
+        langkahSaatIni = 2;
+      } else if (langkahSaatIni === 2) {
+        await animasiTuang(gelasMap.c, gelasMap.b, "<span class='text-success'><strong>Langkah 3 (Selesai!):</strong></span> Tuangkan air biru dari <strong>Gelas C</strong> ke <strong>Gelas B</strong>. Penukaran berhasil!");
+        langkahSaatIni = 3;
+      }
+    }
+
+    async function jalankanSimulasiOtomatis() {
+      if (sedangAnimasi) return;
+      if (langkahSaatIni >= 3) resetGelas();
+      while (langkahSaatIni < 3) {
+        await jalankanSatuLangkah();
+        await tidur(400);
+      }
+    }
+
+    function resetGelas() {
+      if (sedangAnimasi) return;
+      langkahSaatIni = 0;
+      streamMesh.visible = false;
+
+      Object.values(gelasMap).forEach(g => {
+        g.group.position.set(g.posAwalX, -0.3, 0);
+        g.group.rotation.z = 0;
+        g.liquidMesh.scale.y = 1;
+        g.liquidMesh.position.y = -0.25;
+      });
+
+      gelasMap.a.isiWarna = WARNA_BIRU;
+      gelasMap.a.liquidMesh.material.color.setHex(WARNA_BIRU);
+      gelasMap.a.liquidMesh.visible = true;
+
+      gelasMap.b.isiWarna = WARNA_ORANYE;
+      gelasMap.b.liquidMesh.material.color.setHex(WARNA_ORANYE);
+      gelasMap.b.liquidMesh.visible = true;
+
+      gelasMap.c.isiWarna = null;
+      gelasMap.c.liquidMesh.visible = false;
+
+      document.getElementById('info3d').innerHTML = "Kondisi Awal: Gelas A berisi Air Biru, Gelas B berisi Air Oranye, dan Gelas C Kosong.";
+    }
+
+    window.addEventListener('resize', () => {
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    });
 
     function animate() {
       requestAnimationFrame(animate);
-      mesinProses.rotation.y += 0.01;
-      if (berjalan) {
-        bola.position.x += 0.06;
-        if (bola.position.x > -0.8 && bola.position.x < 0.8) {
-          bola.material.color.setHex(0xfbbf24);
-          document.getElementById('info3d').innerHTML = "Tahap <strong>PROSES</strong>: Data sedang diolah oleh instruksi algoritma...";
-        } else if (bola.position.x >= 0.8) {
-          bola.material.color.setHex(0x34d399);
-          document.getElementById('info3d').innerHTML = "Tahap <strong>OUTPUT</strong>: Keluaran hasil algoritma berhasil dihasilkan!";
-        }
-        if (bola.position.x >= 4) berjalan = false;
-      }
       renderer.render(scene, camera);
     }
     animate();
