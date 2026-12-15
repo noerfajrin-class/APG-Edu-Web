@@ -147,7 +147,7 @@ document.addEventListener("DOMContentLoaded", () => {
             <i class="bi bi-terminal-fill me-1"></i> Live Lab Compiler
           </a>
           <span class="text-light small d-none d-md-inline ms-2">
-            <i class="bi bi-person-circle text-info me-1"></i> Ibu Rinrin
+            <i class="bi bi-person-circle text-info me-1"></i> Noer Fajrin
           </span>
         </div>
       </nav>
