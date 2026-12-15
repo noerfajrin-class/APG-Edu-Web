@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1.1 Pengertian Algoritma | APG-Edu 3D</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+  <div id="app-navbar"></div>
+
+  <div class="d-flex">
+    <aside id="app-sidebar" class="sidebar-wrapper d-none d-lg-block"></aside>
+
+    <!-- Konten Materi & 3D (Sesuai Wireframe Tengah) -->
+    <main class="flex-grow-1 p-4">
+      <div class="container-fluid" style="max-width: 1050px;">
+        
+        <!-- Bagian Atas: Materi Teori -->
+        <div class="card border-0 shadow-sm mb-3">
+          <div class="card-body p-4">
+            <span class="badge bg-primary mb-2">Bab 1 • Sub-Bab 1.1</span>
+            <h3 class="fw-bold">1.1 Pengertian Algoritma</h3>
+            <hr>
+            <p><strong>Algoritma</strong> adalah urutan langkah-langkah logis dan sistematis yang disusun untuk menyelesaikan suatu masalah tertentu.</p>
+            <p>Dalam pemrograman komputer, sebuah algoritma bekerja dengan menerima masukan (<strong>Input</strong>), melakukan serangkaian tahapan pemrosesan (<strong>Process</strong>), dan menghasilkan keluaran yang diharapkan (<strong>Output</strong>).</p>
+            <div class="alert alert-light border small mb-0">
+              <strong>Analogi Sederhana:</strong> Resep masakan adalah bentuk algoritma dalam kehidupan sehari-hari—memiliki bahan (input), langkah memasak berurutan (proses), dan hidangan jadi (output).
+            </div>
+          </div>
+        </div>
+
+        <!-- Bagian Tengah: Tombol Back Page & Next Page -->
+        <div class="d-flex justify-content-center gap-3 my-3">
+          <a href="../index.html" class="btn btn-dark px-4">
+            <i class="bi bi-arrow-left me-1"></i> Back Page (Dashboard)
+          </a>
+          <a href="materi_1_2_ciri_dan_fungsi_algoritma.html" class="btn btn-dark px-4">
+            Next Page (1.2 Ciri & Fungsi) <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+
+        <!-- Bagian Bawah: Simulasi 3D -->
+        <div class="card border-0 shadow-sm mt-3">
+          <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+            <span class="fw-bold"><i class="bi bi-cube text-primary me-2"></i>Simulasi 3D: Alur Input → Proses → Output</span>
+            <button class="btn btn-primary btn-sm" onclick="kirimPaketData()"><i class="bi bi-play-fill"></i> Jalankan Alur Data</button>
+          </div>
+          <div class="card-body">
+            <div id="canvas-3d"></div>
+            <p id="info3d" class="small text-muted mt-2 mb-0 text-center">Klik tombol <strong>Jalankan Alur Data</strong> untuk melihat bola data bergerak melewati tahap Input (Biru), Proses (Kuning), dan Output (Hijau).</p>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/layout.js"></script>
+  <script>
+    // Simulasi 3D Input -> Proses -> Output
+    const container = document.getElementById('canvas-3d');
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    container.appendChild(renderer.domElement);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+    const dirLight = new THREE.DirectionalLight(0xffffff, 0.8);
+    dirLight.position.set(5, 10, 7);
+    scene.add(dirLight);
+
+    // 3 Stasiun (Input, Proses, Output)
+    const buatStasiun = (x, warna) => {
+      const box = new THREE.Mesh(
+        new THREE.BoxGeometry(1.8, 1.8, 1.8),
+        new THREE.MeshStandardMaterial({ color: warna, wireframe: true })
+      );
+      box.position.set(x, 0, 0);
+      scene.add(box);
+      return box;
+    };
+    buatStasiun(-4, 0x38bdf8); // Input
+    const mesinProses = buatStasiun(0, 0xfbbf24);  // Proses
+    buatStasiun(4, 0x34d399);  // Output
+
+    // Bola Data
+    const bola = new THREE.Mesh(
+      new THREE.SphereGeometry(0.55, 32, 32),
+      new THREE.MeshStandardMaterial({ color: 0x38bdf8 })
+    );
+    bola.position.set(-4, 0, 0);
+    scene.add(bola);
+
+    camera.position.set(0, 2, 10);
+    camera.lookAt(0, 0, 0);
+
+    let berjalan = false;
+    function kirimPaketData() {
+      bola.position.x = -4;
+      bola.material.color.setHex(0x38bdf8);
+      berjalan = true;
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      mesinProses.rotation.y += 0.01;
+      if (berjalan) {
+        bola.position.x += 0.06;
+        if (bola.position.x > -0.8 && bola.position.x < 0.8) {
+          bola.material.color.setHex(0xfbbf24);
+          document.getElementById('info3d').innerHTML = "Tahap <strong>PROSES</strong>: Data sedang diolah oleh instruksi algoritma...";
+        } else if (bola.position.x >= 0.8) {
+          bola.material.color.setHex(0x34d399);
+          document.getElementById('info3d').innerHTML = "Tahap <strong>OUTPUT</strong>: Keluaran hasil algoritma berhasil dihasilkan!";
+        }
+        if (bola.position.x >= 4) berjalan = false;
+      }
+      renderer.render(scene, camera);
+    }
+    animate();
+  </script>
+</body>
+</html>

@@ -3,435 +3,63 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bahan Ajar Algoritma & Pemrograman 3D - Ibu Rinrin</title>
-  <!-- Bootstrap 5 CSS CDN -->
+  <title>Dashboard Bahan Ajar | APG-Edu 3D</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <!-- Bootstrap Icons -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <!-- Three.js CDN untuk Visualisasi 3D -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <style>
-    body { background-color: #f4f6f9; }
-    .navbar-brand { font-weight: 700; letter-spacing: 0.5px; }
-    #canvas-3d {
-      width: 100%;
-      height: 400px;
-      background: #0f172a;
-      border-radius: 8px;
-      overflow: hidden;
-      position: relative;
-    }
-    .legend-badge { font-size: 0.8rem; }
-    .ai-box { background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-left: 4px solid #4f46e5; }
-    pre.code-sample { background: #1e293b; color: #e2e8f0; padding: 15px; border-radius: 8px; font-size: 0.88rem; }
-  </style>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- Navbar -->
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
-    <div class="container">
-      <a class="navbar-brand" href="#"><i class="bi bi-box-seam-fill text-info me-2"></i>APG-Edu 3D | Noer Fajrin</a>
-      <span class="navbar-text text-light small">Dosen: Ibu Rinrin</span>
-    </div>
-  </nav>
+  <div id="app-navbar"></div>
 
-  <!-- Konten Utama -->
-  <div class="container my-4">
-    
-    <!-- Judul Modul -->
-    <div class="row mb-3">
-      <div class="col-12">
-        <span class="badge bg-primary mb-1">Modul Pertemuan: Pengurutan Data (Sorting)</span>
-        <h2 class="fw-bold">Visualisasi 3D Algoritma Bubble Sort</h2>
-        <p class="text-muted">Pelajari cara kerja pengurutan elemen array melalui simulasi spasial 3D dan uji langsung kodenya pada compiler di bawah.</p>
-      </div>
-    </div>
+  <div class="d-flex">
+    <aside id="app-sidebar" class="sidebar-wrapper d-none d-lg-block"></aside>
 
-    <!-- Baris 1: Simulasi 3D (Kiri) & Kontrol + Narator AI (Kanan) -->
-    <div class="row g-4 mb-4">
-      
-      <!-- Kolom Simulasi 3D -->
-      <div class="col-lg-7">
-        <div class="card shadow-sm border-0 h-100">
-          <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
-            <h5 class="mb-0 fw-bold"><i class="bi bi-cube text-primary me-2"></i>Panggung Visualisasi 3D</h5>
-            <div>
-              <span class="badge bg-info text-dark legend-badge">Normal</span>
-              <span class="badge bg-warning text-dark legend-badge">Bandingkan</span>
-              <span class="badge bg-danger legend-badge">Tukar</span>
-              <span class="badge bg-success legend-badge">Terurut</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <!-- Tempat Render Three.js -->
-            <div id="canvas-3d"></div>
-            <div class="text-muted small mt-2">
-              <i class="bi bi-info-circle me-1"></i> Tinggi dan angka di atas balok merepresentasikan nilai elemen array dari indeks <code>[0]</code> hingga <code>[n-1]</code>.
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Kolom Kontrol Input & Narator AI -->
-      <div class="col-lg-5">
-        <div class="card shadow-sm border-0 mb-3">
-          <div class="card-header bg-white py-3">
-            <h5 class="mb-0 fw-bold"><i class="bi bi-sliders text-primary me-2"></i>Kontrol Data & Animasi</h5>
-          </div>
-          <div class="card-body">
-            <label class="form-label fw-semibold">Masukkan Angka Array (pisahkan dengan koma):</label>
-            <div class="input-group mb-3">
-              <input type="text" id="inputArray" class="form-control" value="45, 20, 75, 15, 60, 35" placeholder="Contoh: 50, 12, 80, 5">
-              <button class="btn btn-outline-secondary" type="button" onclick="acakData()">
-                <i class="bi bi-shuffle"></i> Acak
-              </button>
-            </div>
-
-            <div class="mb-3">
-              <label class="form-label fw-semibold small">Kecepatan Animasi: <span id="speedLabel">Sedang</span></label>
-              <input type="range" class="form-range" id="speedRange" min="150" max="1200" step="150" value="600" oninput="updateSpeedLabel()">
-            </div>
-
-            <div class="d-grid gap-2 d-md-flex">
-              <button id="btnStart" class="btn btn-primary flex-grow-1" onclick="mulaiBubbleSort()">
-                <i class="bi bi-play-fill"></i> Mulai Simulasi 3D
-              </button>
-              <button id="btnReset" class="btn btn-secondary" onclick="resetData()">
-                <i class="bi bi-arrow-counterclockwise"></i> Reset
-              </button>
-            </div>
-          </div>
+    <!-- Konten Dashboard: Grid Card Materi -->
+    <main class="flex-grow-1 p-4">
+      <div class="container-fluid">
+        <div class="mb-4">
+          <h3 class="fw-bold text-dark mb-1">Dashboard Bahan Ajar Algoritma & Pemrograman</h3>
+          <p class="text-muted">Pilih modul pembelajaran di bawah ini untuk membaca materi teori, mengeksplorasi simulasi 3D, atau membuka Live Lab Compiler.</p>
         </div>
 
-        <!-- Kotak Narator AI / Penjelasan Langkah -->
-        <div class="card shadow-sm border-0 ai-box">
-          <div class="card-body">
-            <h6 class="fw-bold text-primary mb-2"><i class="bi bi-stars me-1"></i>Narator Logika Algoritma (AI Tutor)</h6>
-            <p id="narasiStep" class="mb-2 small text-dark">
-              Siap mensimulasikan <strong>Bubble Sort</strong>. Klik <em>"Mulai Simulasi 3D"</em> untuk melihat bagaimana elemen terbesar mengapung ke posisi paling kanan.
-            </p>
-            <hr class="my-2">
-            <!-- Input Tanya AI Sederhana -->
-            <div class="input-group input-group-sm mt-2">
-              <input type="text" id="tanyaAiInput" class="form-control" placeholder="Tanya konsep Bubble Sort ke AI...">
-              <button class="btn btn-primary" type="button" onclick="tanyaTutorAI()">Tanya</button>
-            </div>
-            <div id="jawabanAi" class="mt-2 small text-secondary fst-italic"></div>
-          </div>
+        <div class="row g-4" id="dashboard-cards">
+          <!-- Card Bab di-render otomatis dari daftarKurikulum di layout.js -->
         </div>
       </div>
-
-    </div>
-
-    <!-- Baris 2: Materi Ringkas & Live Compiler C / Python -->
-    <div class="row g-4">
-      
-      <!-- Kolom Materi & Contoh Kode -->
-      <div class="col-lg-5">
-        <div class="card shadow-sm border-0 h-100">
-          <div class="card-header bg-white py-3">
-            <h5 class="mb-0 fw-bold"><i class="bi bi-journal-code text-primary me-2"></i>Konsep & Contoh Kode</h5>
-          </div>
-          <div class="card-body">
-            <p class="small"><strong>Bubble Sort</strong> bekerja dengan membandingkan dua elemen yang bersebelahan dan menukarnya jika urutannya salah (misalnya <code>arr[j] > arr[j+1]</code> untuk urutan menaik).</p>
-            <ul class="small">
-              <li><strong>Kompleksitas Waktu Terburuk:</strong> O(n²)</li>
-              <li><strong>Kompleksitas Ruang:</strong> O(1) (In-place)</li>
-            </ul>
-
-            <!-- Tab Bahasa C / Python -->
-            <ul class="nav nav-tabs mb-2" id="codeTab" role="tablist">
-              <li class="nav-item" role="presentation">
-                <button class="nav-link active small py-1" data-bs-toggle="tab" data-bs-target="#kode-c" type="button">Bahasa C</button>
-              </li>
-              <li class="nav-item" role="presentation">
-                <button class="nav-link small py-1" data-bs-toggle="tab" data-bs-target="#kode-py" type="button">Python</button>
-              </li>
-            </ul>
-            <div class="tab-content">
-              <div class="tab-pane fade show active" id="kode-c">
-<pre class="code-sample mb-0"><code>void bubbleSort(int arr[], int n) {
-  for (int i = 0; i < n-1; i++) {
-    for (int j = 0; j < n-i-1; j++) {
-      if (arr[j] > arr[j+1]) {
-        int temp = arr[j];
-        arr[j] = arr[j+1];
-        arr[j+1] = temp;
-      }
-    }
-  }
-}</code></pre>
-              </div>
-              <div class="tab-pane fade" id="kode-py">
-<pre class="code-sample mb-0"><code>def bubble_sort(arr):
-    n = len(arr)
-    for i in range(n - 1):
-        for j in range(n - i - 1):
-            if arr[j] > arr[j + 1]:
-                arr[j], arr[j + 1] = arr[j + 1], arr[j]</code></pre>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Kolom Live Compiler -->
-      <div class="col-lg-7">
-        <div class="card shadow-sm border-0 h-100">
-          <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
-            <h5 class="mb-0 fw-bold"><i class="bi bi-terminal-fill text-success me-2"></i>Live Lab Compiler (C / Python)</h5>
-            <div class="btn-group btn-group-sm">
-              <button class="btn btn-outline-primary active" id="btnCompC" onclick="gantiCompiler('c')">Compiler C</button>
-              <button class="btn btn-outline-primary" id="btnCompPy" onclick="gantiCompiler('python')">Compiler Python</button>
-            </div>
-          </div>
-          <div class="card-body p-2">
-            <iframe id="compilerFrame" 
-              src="https://onecompiler.com/embed/c?hideNew=true&hideTitle=true&theme=dark" 
-              width="100%" height="360px" frameborder="0" style="border-radius: 6px;">
-            </iframe>
-          </div>
-        </div>
-      </div>
-
-    </div>
+    </main>
   </div>
 
-  <!-- Bootstrap 5 JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-  <!-- Script Logika 3D Three.js & Simulasi Sorting -->
+  <script src="js/layout.js"></script>
   <script>
-    // --- 1. INISIALISASI THREE.JS ---
-    const container = document.getElementById('canvas-3d');
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(45, container.clientWidth / container.clientHeight, 0.1, 1000);
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
-    renderer.setSize(container.clientWidth, container.clientHeight);
-    container.appendChild(renderer.domElement);
-
-    // Pencahayaan & Grid Lantai
-    const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
-    scene.add(ambientLight);
-    const dirLight = new THREE.DirectionalLight(0xffffff, 0.8);
-    dirLight.position.set(5, 12, 8);
-    scene.add(dirLight);
-
-    const gridHelper = new THREE.GridHelper(16, 16, 0x334155, 0x1e293b);
-    gridHelper.position.y = -2;
-    scene.add(gridHelper);
-
-    camera.position.set(0, 2.5, 11);
-    camera.lookAt(0, 0, 0);
-
-    // Variabel Global Data & Objek 3D
-    let dataAngka = [45, 20, 75, 15, 60, 35];
-    let bars3D = [];
-    let isSorting = false;
-
-    const WARNA = {
-      normal: 0x0dcaf0,     // Biru Cyan Bootstrap
-      banding: 0xffc107,    // Kuning Warning
-      tukar: 0xdc3545,      // Merah Danger
-      terurut: 0x198754     // Hijau Success
-    };
-
-    // Fungsi Membuat Label Angka di Atas Balok (menggunakan Canvas Texture)
-    function buatLabelAngka(angka, indeks) {
-      const canvas = document.createElement('canvas');
-      canvas.width = 128;
-      canvas.height = 128;
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 52px Arial';
-      ctx.textAlign = 'center';
-      ctx.fillText(angka, 64, 65);
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = '28px Arial';
-      ctx.fillText(`[${indeks}]`, 64, 105);
-
-      const texture = new THREE.CanvasTexture(canvas);
-      const spriteMat = new THREE.SpriteMaterial({ map: texture });
-      const sprite = new THREE.Sprite(spriteMat);
-      sprite.scale.set(1.4, 1.4, 1);
-      return sprite;
-    }
-
-    // Render Ulang Balok 3D Berdasarkan Array
-    function gambarBalok3D() {
-      // Hapus balok lama
-      bars3D.forEach(item => {
-        scene.remove(item.mesh);
-        scene.remove(item.label);
-      });
-      bars3D = [];
-
-      const maxVal = Math.max(...dataAngka, 100);
-      const spacing = 1.6;
-      const startX = -((dataAngka.length - 1) * spacing) / 2;
-
-      dataAngka.forEach((val, i) => {
-        const tinggi = (val / maxVal) * 4.5 + 0.4;
-        const geo = new THREE.BoxGeometry(1.0, tinggi, 1.0);
-        const mat = new THREE.MeshStandardMaterial({ color: WARNA.normal, roughness: 0.3 });
-        const mesh = new THREE.Mesh(geo, mat);
-
-        const posX = startX + i * spacing;
-        const posY = -2 + tinggi / 2;
-        mesh.position.set(posX, posY, 0);
-
-        const label = buatLabelAngka(val, i);
-        label.position.set(posX, posY + tinggi / 2 + 0.8, 0);
-
-        scene.add(mesh);
-        scene.add(label);
-        bars3D.push({ mesh, label, value: val });
-      });
-    }
-
-    // Loop Render Utama
-    function animate() {
-      requestAnimationFrame(animate);
-      renderer.render(scene, camera);
-    }
-    gambarBalok3D();
-    animate();
-
-    // Responsif saat ukuran jendela berubah
-    window.addEventListener('resize', () => {
-      camera.aspect = container.clientWidth / container.clientHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(container.clientWidth, container.clientHeight);
+    // Render Card Grid pada Dashboard
+    const cardContainer = document.getElementById('dashboard-cards');
+    daftarKurikulum.forEach((item) => {
+      const firstValidLink = item.items[0].file !== '#' ? item.items[0].file : '#';
+      cardContainer.innerHTML += `
+        <div class="col-md-6 col-xl-4">
+          <div class="card materi-card h-100 bg-white">
+            <div class="card-body d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                  <span class="badge bg-primary-subtle text-primary">${item.badge}</span>
+                  <i class="bi bi-badge-3d text-info fs-5"></i>
+                </div>
+                <h5 class="card-title fw-bold">${item.bab}</h5>
+                <p class="card-text text-muted small">${item.deskripsi}</p>
+              </div>
+              <div class="mt-3 pt-2 border-top d-flex justify-content-between align-items-center">
+                <span class="small text-secondary">${item.items.length} Topik</span>
+                <a href="${firstValidLink}" class="btn btn-sm btn-primary ${firstValidLink === '#' ? 'disabled' : ''}">
+                  Buka Materi <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
     });
-
-    // --- 2. LOGIKA KONTROL & SIMULASI BUBBLE SORT ---
-    function tidur(ms) {
-      return new Promise(resolve => setTimeout(resolve, ms));
-    }
-
-    function getDelay() {
-      // Nilai slider dibalik agar geser kanan = lebih cepat
-      const val = parseInt(document.getElementById('speedRange').value);
-      return 1350 - val;
-    }
-
-    function updateSpeedLabel() {
-      const val = parseInt(document.getElementById('speedRange').value);
-      const label = document.getElementById('speedLabel');
-      if (val < 450) label.innerText = 'Lambat';
-      else if (val < 900) label.innerText = 'Sedang';
-      else label.innerText = 'Cepat';
-    }
-
-    function parseInputArray() {
-      const raw = document.getElementById('inputArray').value;
-      const arr = raw.split(',')
-        .map(s => parseInt(s.trim()))
-        .filter(n => !isNaN(n) && n > 0 && n <= 999)
-        .slice(0, 10); // Batasi maks 10 balok agar muat di layar
-      return arr.length >= 2 ? arr : [45, 20, 75, 15, 60];
-    }
-
-    function resetData() {
-      if (isSorting) return;
-      dataAngka = parseInputArray();
-      gambarBalok3D();
-      document.getElementById('narasiStep').innerHTML = 'Data di-reset. Siap menjalankan simulasi <strong>Bubble Sort</strong>.';
-    }
-
-    function acakData() {
-      if (isSorting) return;
-      const jumlah = 6;
-      const acak = Array.from({ length: jumlah }, () => Math.floor(Math.random() * 85) + 10);
-      document.getElementById('inputArray').value = acak.join(', ');
-      resetData();
-    }
-
-    async function mulaiBubbleSort() {
-      if (isSorting) return;
-      dataAngka = parseInputArray();
-      gambarBalok3D();
-
-      isSorting = true;
-      document.getElementById('btnStart').disabled = true;
-      document.getElementById('btnReset').disabled = true;
-
-      const n = dataAngka.length;
-      const narasi = document.getElementById('narasiStep');
-
-      for (let i = 0; i < n - 1; i++) {
-        for (let j = 0; j < n - i - 1; j++) {
-          // Warnai balok yang sedang dibandingkan (Kuning)
-          bars3D[j].mesh.material.color.setHex(WARNA.banding);
-          bars3D[j + 1].mesh.material.color.setHex(WARNA.banding);
-          narasi.innerHTML = `<strong>Iterasi ${i + 1}:</strong> Membandingkan indeks <code>[${j}]</code> (nilai <strong>${dataAngka[j]}</strong>) dengan indeks <code>[${j + 1}]</code> (nilai <strong>${dataAngka[j + 1]}</strong>).`;
-          await tidur(getDelay());
-
-          if (dataAngka[j] > dataAngka[j + 1]) {
-            // Warnai Merah saat bertukar
-            bars3D[j].mesh.material.color.setHex(WARNA.tukar);
-            bars3D[j + 1].mesh.material.color.setHex(WARNA.tukar);
-            narasi.innerHTML = `Karena <strong>${dataAngka[j]} > ${dataAngka[j + 1]}</strong>, kedua elemen <strong>bertukar posisi</strong>!`;
-            
-            // Tukar nilai array
-            let temp = dataAngka[j];
-            dataAngka[j] = dataAngka[j + 1];
-            dataAngka[j + 1] = temp;
-
-            await tidur(getDelay() * 0.7);
-            gambarBalok3D();
-            
-            // Pertahankan warna hijau untuk bagian kanan yang sudah terurut
-            for (let k = n - i; k < n; k++) {
-              bars3D[k].mesh.material.color.setHex(WARNA.terurut);
-            }
-            bars3D[j].mesh.material.color.setHex(WARNA.tukar);
-            bars3D[j + 1].mesh.material.color.setHex(WARNA.tukar);
-            await tidur(getDelay() * 0.6);
-          }
-
-          // Kembalikan warna normal setelah dibandingkan
-          bars3D[j].mesh.material.color.setHex(WARNA.normal);
-          bars3D[j + 1].mesh.material.color.setHex(WARNA.normal);
-        }
-        // Tandai elemen paling kanan pada iterasi ini sudah terurut (Hijau)
-        bars3D[n - 1 - i].mesh.material.color.setHex(WARNA.terurut);
-      }
-      bars3D[0].mesh.material.color.setHex(WARNA.terurut);
-      narasi.innerHTML = `<span class="text-success fw-bold"><i class="bi bi-check-circle-fill"></i> Selesai!</span> Seluruh elemen array telah terurut secara menaik: <code>[${dataAngka.join(', ')}]</code>.`;
-
-      isSorting = false;
-      document.getElementById('btnStart').disabled = false;
-      document.getElementById('btnReset').disabled = false;
-    }
-
-    // --- 3. GANTI COMPILER C / PYTHON ---
-    function gantiCompiler(bahasa) {
-      const frame = document.getElementById('compilerFrame');
-      const btnC = document.getElementById('btnCompC');
-      const btnPy = document.getElementById('btnCompPy');
-
-      if (bahasa === 'c') {
-        frame.src = "https://onecompiler.com/embed/c?hideNew=true&hideTitle=true&theme=dark";
-        btnC.classList.add('active');
-        btnPy.classList.remove('active');
-      } else {
-        frame.src = "https://onecompiler.com/embed/python?hideNew=true&hideTitle=true&theme=dark";
-        btnPy.classList.add('active');
-        btnC.classList.remove('active');
-      }
-    }
-
-    // --- 4. SIMULASI ASISTEN AI (SIAP DIHUBUNGKAN KE GEMINI API) ---
-    function tanyaTutorAI() {
-      const pertanyaan = document.getElementById('tanyaAiInput').value.trim();
-      const boxJawaban = document.getElementById('jawabanAi');
-      if (!pertanyaan) return;
-
-      boxJawaban.innerHTML = `<span class="text-primary">AI Tutor:</span> Pertanyaan <em>"${pertanyaan}"</em> diterima. (Nanti bagian ini bisa kita hubungkan langsung dengan API Key Gemini Ibu agar menjawab otomatis sesuai konteks materi!)`;
-      document.getElementById('tanyaAiInput').value = '';
-    }
   </script>
 </body>
 </html>
