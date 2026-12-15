@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard Bahan Ajar | APG-Edu 3D</title>
+  <title>Dashboard | Logika & Pemrograman Komputer</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <link rel="stylesheet" href="css/style.css">
@@ -15,51 +15,22 @@
   <div class="d-flex">
     <aside id="app-sidebar" class="sidebar-wrapper d-none d-lg-block"></aside>
 
-    <!-- Konten Dashboard: Grid Card Materi -->
-    <main class="flex-grow-1 p-4">
-      <div class="container-fluid">
-        <div class="mb-4">
-          <h3 class="fw-bold text-dark mb-1">Dashboard Bahan Ajar Algoritma & Pemrograman</h3>
-          <p class="text-muted">Pilih modul pembelajaran di bawah ini untuk membaca materi teori, mengeksplorasi simulasi 3D, atau membuka Live Lab Compiler.</p>
+    <main class="flex-grow-1 p-3 p-md-4" style="min-width: 0;">
+      <div class="container-fluid" style="max-width: 1150px;">
+        <div class="card border-0 shadow-sm bg-primary text-white mb-4">
+          <div class="card-body p-4">
+            <h3 class="fw-bold mb-1">Logika dan Pemrograman Komputer (Bahasa C)</h3>
+            <p class="mb-0 opacity-75">Pilih Bab atau Sub-Bab di bawah ini untuk memulai materi interaktif dan simulasi 3D.</p>
+          </div>
         </div>
 
-        <div class="row g-4" id="dashboard-cards">
-          <!-- Card Bab di-render otomatis dari daftarKurikulum di layout.js -->
-        </div>
+        <!-- Grid Card Bab 1 - Bab 12 Otomatis Muncul di Sini -->
+        <div id="dashboard-grid" class="row g-3"></div>
       </div>
     </main>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="js/layout.js"></script>
-  <script>
-    // Render Card Grid pada Dashboard
-    const cardContainer = document.getElementById('dashboard-cards');
-    daftarKurikulum.forEach((item) => {
-      const firstValidLink = item.items[0].file !== '#' ? item.items[0].file : '#';
-      cardContainer.innerHTML += `
-        <div class="col-md-6 col-xl-4">
-          <div class="card materi-card h-100 bg-white">
-            <div class="card-body d-flex flex-column justify-content-between">
-              <div>
-                <div class="d-flex justify-content-between align-items-center mb-2">
-                  <span class="badge bg-primary-subtle text-primary">${item.badge}</span>
-                  <i class="bi bi-badge-3d text-info fs-5"></i>
-                </div>
-                <h5 class="card-title fw-bold">${item.bab}</h5>
-                <p class="card-text text-muted small">${item.deskripsi}</p>
-              </div>
-              <div class="mt-3 pt-2 border-top d-flex justify-content-between align-items-center">
-                <span class="small text-secondary">${item.items.length} Topik</span>
-                <a href="${firstValidLink}" class="btn btn-sm btn-primary ${firstValidLink === '#' ? 'disabled' : ''}">
-                  Buka Materi <i class="bi bi-arrow-right ms-1"></i>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      `;
-    });
-  </script>
 </body>
 </html>

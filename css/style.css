@@ -1,45 +1,102 @@
 /* ==========================================================================
-   APG-Edu 3D - Stylesheet Utama (Responsif & Ringan)
+   Halaman Belajar - Stylesheet Utama (Header & Footer Fixed, Tema Hijau Tosca)
    ========================================================================== */
 
 :root {
-  --primary-color: #2563eb;
+  --primary-color: #0d9488;       /* Hijau Tosca Utama */
+  --primary-hover: #0f766e;       /* Hijau Tosca Gelap (Hover) */
+  --primary-soft: #f0fdfa;        /* Hijau Tosca Sangat Lembut */
+  --primary-badge: #ccfbf1;       /* Latar Badge Tosca */
   --dark-bg: #0f172a;
   --sidebar-width: 290px;
 }
 
 body {
-  background-color: #f8fafc;
+  background-color: #f4fbfa;
   color: #1e293b;
   font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
   overflow-x: hidden;
+  padding-top: 56px;    /* Ruang untuk header fixed-top */
+  padding-bottom: 50px; /* Ruang untuk footer fixed-bottom */
+  min-height: 100vh;
 }
 
-/* Sidebar Desktop */
+/* ==========================================================================
+   Override Otomatis Warna Primary Bootstrap ke Hijau Tosca
+   ========================================================================== */
+.bg-primary {
+  background-color: var(--primary-color) !important;
+}
+
+.text-primary {
+  color: var(--primary-color) !important;
+}
+
+.border-primary {
+  border-color: var(--primary-color) !important;
+}
+
+.bg-primary-subtle {
+  background-color: var(--primary-badge) !important;
+  color: var(--primary-hover) !important;
+}
+
+.alert-primary {
+  background-color: var(--primary-soft) !important;
+  border-color: #99f6e4 !important;
+  color: #115e59 !important;
+}
+
+.btn-primary {
+  background-color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+  color: #ffffff !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+  background-color: var(--primary-hover) !important;
+  border-color: var(--primary-hover) !important;
+}
+
+.btn-outline-primary {
+  color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus,
+.btn-outline-primary:active {
+  background-color: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   Sidebar Desktop & Accordion Kurikulum
+   ========================================================================== */
 .sidebar-wrapper {
   width: var(--sidebar-width);
   min-width: var(--sidebar-width);
-  min-height: calc(100vh - 56px);
   background-color: #ffffff;
-  border-right: 1px solid #e2e8f0;
+  border-right: 1px solid #d1fae5;
   position: sticky;
   top: 56px;
-  height: calc(100vh - 56px);
+  height: calc(100vh - 106px); /* Tinggi layar dikurangi header (56px) + footer (50px) */
   overflow-y: auto;
 }
 
-/* Custom Scrollbar Sidebar */
 .sidebar-wrapper::-webkit-scrollbar,
 .offcanvas-body::-webkit-scrollbar {
   width: 6px;
 }
 .sidebar-wrapper::-webkit-scrollbar-thumb,
 .offcanvas-body::-webkit-scrollbar-thumb {
-  background-color: #cbd5e1;
+  background-color: #99f6e4;
   border-radius: 4px;
 }
 
-/* Styling Accordion Kurikulum di Sidebar */
 .sidebar-accordion .accordion-item {
   border: none;
   border-bottom: 1px solid #f1f5f9;
@@ -55,8 +112,8 @@ body {
 }
 
 .sidebar-accordion .accordion-button:not(.collapsed) {
-  color: var(--primary-color);
-  background-color: #eff6ff;
+  color: var(--primary-hover);
+  background-color: var(--primary-soft);
 }
 
 .sidebar-accordion .accordion-body {
@@ -76,8 +133,8 @@ body {
 }
 
 .sidebar-link:hover {
-  background-color: #e2e8f0;
-  color: #0f172a;
+  background-color: var(--primary-badge);
+  color: var(--primary-hover);
 }
 
 .sidebar-link.active {
@@ -86,7 +143,9 @@ body {
   font-weight: 600;
 }
 
-/* Kartu & Slide Materi */
+/* ==========================================================================
+   Kartu Materi, Slide Bertahap & Kanvas Simulasi 3D
+   ========================================================================== */
 .card {
   border-radius: 0.75rem;
 }
@@ -119,10 +178,19 @@ body {
 #canvas-3d {
   width: 100%;
   height: clamp(260px, 46vh, 430px);
-  background: radial-gradient(circle at center, #0f172a 0%, #020617 100%);
+  background: radial-gradient(circle at center, #0f292e 0%, #041316 100%);
   border-radius: 0.5rem;
   overflow: hidden;
   position: relative;
+}
+
+/* Footer Fixed di Bawah */
+.app-footer {
+  background-color: #ffffff;
+  border-top: 1px solid #d1fae5;
+  color: #475569;
+  font-size: 0.85rem;
+  z-index: 1020;
 }
 
 /* Penyesuaian Layar Tablet & HP */

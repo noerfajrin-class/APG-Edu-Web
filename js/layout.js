@@ -1,6 +1,128 @@
 /* ==========================================================================
-   APG-Edu 3D - Layout Dinamis (Navbar, Sidebar Desktop & Mobile Drawer)
+   Halaman Belajar - Layout Dinamis (Header & Footer Fixed, Sidebar & Dashboard)
    ========================================================================== */
+
+const kurikulum = [
+  {
+    id: "bab1",
+    judul: "Bab 1: Pengantar Algoritma",
+    deskripsi: "Konsep dasar algoritma, ciri-ciri, pseudocode, flowchart, dan struktur program C.",
+    ikon: "bi-diagram-3-fill",
+    sub: [
+      { nama: "1.1 Pengertian Algoritma", file: "materi_1_1_pengertian_algoritma.html" },
+      { nama: "1.2 Ciri & Fungsi Algoritma", file: "materi_1_2_ciri_dan_fungsi_algoritma.html" },
+      { nama: "1.3 Pseudocode & Struktur Alur", file: "materi_1_3_pseudocode_dan_alur.html" },
+      { nama: "1.4 Flowchart (Diagram Alir)", file: "materi_1_4_flowchart.html" },
+      { nama: "1.5 Struktur Dasar Program C", file: "materi_1_5_struktur_dasar_c.html" }
+    ]
+  },
+  {
+    id: "bab2",
+    judul: "Bab 2: Tipe Data, Variabel & Operator",
+    deskripsi: "Penyimpanan memori variabel, konstanta, tipe data dasar C, dan operasi aritmatika/logika.",
+    ikon: "bi-box-seam-fill",
+    sub: [
+      { nama: "2.1 Variabel & Konstanta", file: "materi_2_1_variabel_konstanta.html" },
+      { nama: "2.2 Tipe Data Dasar C", file: "materi_2_2_tipe_data.html" },
+      { nama: "2.3 Operator Aritmatika & Logika", file: "materi_2_3_operator.html" }
+    ]
+  },
+  {
+    id: "bab3",
+    judul: "Bab 3: Input & Output Dasar",
+    deskripsi: "Interaksi pengguna dengan program melalui fungsi standar printf() dan scanf().",
+    ikon: "bi-arrow-left-right",
+    sub: [
+      { nama: "3.1 Fungsi printf() & scanf()", file: "materi_3_1_input_output.html" }
+    ]
+  },
+  {
+    id: "bab4",
+    judul: "Bab 4: Percabangan (Seleksi)",
+    deskripsi: "Pengambilan keputusan logis menggunakan struktur kondisi if-else dan switch-case.",
+    ikon: "bi-signpost-split-fill",
+    sub: [
+      { nama: "4.1 Struktur if - else", file: "materi_4_1_if_else.html" },
+      { nama: "4.2 Struktur switch - case", file: "materi_4_2_switch_case.html" }
+    ]
+  },
+  {
+    id: "bab5",
+    judul: "Bab 5: Perulangan (Looping)",
+    deskripsi: "Eksekusi instruksi berulang secara efisien dengan for, while, dan do-while.",
+    ikon: "bi-arrow-repeat",
+    sub: [
+      { nama: "5.1 Perulangan for", file: "materi_5_1_loop_for.html" },
+      { nama: "5.2 Perulangan while & do-while", file: "materi_5_2_loop_while.html" }
+    ]
+  },
+  {
+    id: "bab6",
+    judul: "Bab 6: Array (Larik)",
+    deskripsi: "Struktur penyimpanan kumpulan data bertipe sama dalam indeks 1 dimensi dan matriks 2 dimensi.",
+    ikon: "bi-grid-3x3-gap-fill",
+    sub: [
+      { nama: "6.1 Array 1 Dimensi", file: "materi_6_1_array_1d.html" },
+      { nama: "6.2 Array 2 Dimensi (Matriks)", file: "materi_6_2_array_2d.html" }
+    ]
+  },
+  {
+    id: "bab7",
+    judul: "Bab 7: Fungsi & Prosedur",
+    deskripsi: "Pemrograman modular dengan membagi program menjadi fungsi dan pengiriman parameter.",
+    ikon: "bi-puzzle-fill",
+    sub: [
+      { nama: "7.1 Fungsi & Parameter", file: "materi_7_1_fungsi.html" }
+    ]
+  },
+  {
+    id: "bab8",
+    judul: "Bab 8: String (Teks)",
+    deskripsi: "Pengolahan rangkaian karakter (char array) dan fungsi manipulasi teks standar.",
+    ikon: "bi-fonts",
+    sub: [
+      { nama: "8.1 Manipulasi String", file: "materi_8_1_string.html" }
+    ]
+  },
+  {
+    id: "bab9",
+    judul: "Bab 9: Pointer & Memori",
+    deskripsi: "Visualisasi alamat memori RAM dan penggunaan variabel penunjuk (pointer).",
+    ikon: "bi-cursor-fill",
+    sub: [
+      { nama: "9.1 Konsep Dasar Pointer", file: "materi_9_1_pointer.html" }
+    ]
+  },
+  {
+    id: "bab10",
+    judul: "Bab 10: Struct (Rekaman)",
+    deskripsi: "Mengelompokkan berbagai tipe data yang berbeda ke dalam satu tipe data bentukan.",
+    ikon: "bi-card-list",
+    sub: [
+      { nama: "10.1 Tipe Data Bentukan Struct", file: "materi_10_1_struct.html" }
+    ]
+  },
+  {
+    id: "bab11",
+    judul: "Bab 11: Sorting & Searching",
+    deskripsi: "Algoritma pengurutan data (Bubble & Selection Sort) serta pencarian (Sequential & Binary).",
+    ikon: "bi-sort-numeric-down",
+    sub: [
+      { nama: "11.1 Bubble Sort & Selection Sort", file: "materi_11_1_sorting.html" },
+      { nama: "11.2 Sequential & Binary Search", file: "materi_11_2_searching.html" }
+    ]
+  },
+  {
+    id: "bab12",
+    judul: "Bab 12: Stack & Queue",
+    deskripsi: "Simulasi struktur data tumpukan (LIFO) dan antrean (FIFO) secara visual.",
+    ikon: "bi-layers-fill",
+    sub: [
+      { nama: "12.1 Struktur Data Stack (LIFO)", file: "materi_12_1_stack.html" },
+      { nama: "12.2 Struktur Data Queue (FIFO)", file: "materi_12_2_queue.html" }
+    ]
+  }
+];
 
 document.addEventListener("DOMContentLoaded", function () {
   const isSubPage = window.location.pathname.includes("/materi/");
@@ -8,109 +130,8 @@ document.addEventListener("DOMContentLoaded", function () {
   const materiPrefix = isSubPage ? "" : "materi/";
   const currentFile = window.location.pathname.split("/").pop() || "index.html";
 
-  // Struktur Kurikulum Lengkap (Bab 1 - Bab 12)
-  const kurikulum = [
-    {
-      id: "bab1",
-      judul: "Bab 1: Pengantar Algoritma",
-      sub: [
-        { nama: "1.1 Pengertian Algoritma", file: "materi_1_1_pengertian_algoritma.html" },
-        { nama: "1.2 Ciri & Fungsi Algoritma", file: "materi_1_2_ciri_dan_fungsi_algoritma.html" },
-        { nama: "1.3 Pseudocode & Struktur Alur", file: "materi_1_3_pseudocode_dan_alur.html" },
-        { nama: "1.4 Flowchart (Diagram Alir)", file: "materi_1_4_flowchart.html" },
-        { nama: "1.5 Struktur Dasar Program C", file: "materi_1_5_struktur_dasar_c.html" }
-      ]
-    },
-    {
-      id: "bab2",
-      judul: "Bab 2: Tipe Data, Variabel & Operator",
-      sub: [
-        { nama: "2.1 Variabel & Konstanta", file: "materi_2_1_variabel_konstanta.html" },
-        { nama: "2.2 Tipe Data Dasar C", file: "materi_2_2_tipe_data.html" },
-        { nama: "2.3 Operator Aritmatika & Logika", file: "materi_2_3_operator.html" }
-      ]
-    },
-    {
-      id: "bab3",
-      judul: "Bab 3: Input & Output Dasar",
-      sub: [
-        { nama: "3.1 Fungsi printf() & scanf()", file: "materi_3_1_input_output.html" }
-      ]
-    },
-    {
-      id: "bab4",
-      judul: "Bab 4: Percabangan (Seleksi)",
-      sub: [
-        { nama: "4.1 Struktur if - else", file: "materi_4_1_if_else.html" },
-        { nama: "4.2 Struktur switch - case", file: "materi_4_2_switch_case.html" }
-      ]
-    },
-    {
-      id: "bab5",
-      judul: "Bab 5: Perulangan (Looping)",
-      sub: [
-        { nama: "5.1 Perulangan for", file: "materi_5_1_loop_for.html" },
-        { nama: "5.2 Perulangan while & do-while", file: "materi_5_2_loop_while.html" }
-      ]
-    },
-    {
-      id: "bab6",
-      judul: "Bab 6: Array (Larik)",
-      sub: [
-        { nama: "6.1 Array 1 Dimensi", file: "materi_6_1_array_1d.html" },
-        { nama: "6.2 Array 2 Dimensi (Matriks)", file: "materi_6_2_array_2d.html" }
-      ]
-    },
-    {
-      id: "bab7",
-      judul: "Bab 7: Fungsi & Prosedur",
-      sub: [
-        { nama: "7.1 Fungsi & Parameter", file: "materi_7_1_fungsi.html" }
-      ]
-    },
-    {
-      id: "bab8",
-      judul: "Bab 8: String (Teks)",
-      sub: [
-        { nama: "8.1 Manipulasi String", file: "materi_8_1_string.html" }
-      ]
-    },
-    {
-      id: "bab9",
-      judul: "Bab 9: Pointer & Memori",
-      sub: [
-        { nama: "9.1 Konsep Dasar Pointer", file: "materi_9_1_pointer.html" }
-      ]
-    },
-    {
-      id: "bab10",
-      judul: "Bab 10: Struct (Rekaman)",
-      sub: [
-        { nama: "10.1 Tipe Data Bentukan Struct", file: "materi_10_1_struct.html" }
-      ]
-    },
-    {
-      id: "bab11",
-      judul: "Bab 11: Sorting & Searching",
-      sub: [
-        { nama: "11.1 Bubble Sort & Selection Sort", file: "materi_11_1_sorting.html" },
-        { nama: "11.2 Sequential & Binary Search", file: "materi_11_2_searching.html" }
-      ]
-    },
-    {
-      id: "bab12",
-      judul: "Bab 12: Stack & Queue",
-      sub: [
-        { nama: "12.1 Struktur Data Stack (LIFO)", file: "materi_12_1_stack.html" },
-        { nama: "12.2 Struktur Data Queue (FIFO)", file: "materi_12_2_queue.html" }
-      ]
-    }
-  ];
-
-  // Bangun HTML Menu Accordion
   function buatMenuHTML(suffixId) {
     let accordionItems = kurikulum.map((bab, idx) => {
-      // Cek apakah salah satu sub-bab di bab ini sedang dibuka
       const isBabAktif = bab.sub.some(s => s.file === currentFile) || (!isSubPage && idx === 0);
       const collapseId = `collapse-${bab.id}-${suffixId}`;
 
@@ -137,11 +158,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     return `
       <div class="p-3 border-bottom bg-light">
-        <a href="${prefix}index.html" class="btn btn-sm ${currentFile === "index.html" ? "btn-primary" : "btn-outline-secondary"} w-100 text-start mb-1">
-          <i class="bi bi-grid-1x2-fill me-2"></i> Dashboard Kurikulum
-        </a>
-        <a href="${prefix}compiler.html" class="btn btn-sm ${currentFile === "compiler.html" ? "btn-primary" : "btn-outline-dark"} w-100 text-start">
-          <i class="bi bi-terminal-fill me-2"></i> Live Lab Bahasa C
+        <a href="${prefix}index.html" class="btn btn-sm ${currentFile === "index.html" ? "btn-primary" : "btn-outline-secondary"} w-100 text-start">
+          <i class="bi bi-grid-1x2-fill me-2"></i> Materi
         </a>
       </div>
       <div class="accordion accordion-flush sidebar-accordion">
@@ -150,11 +168,12 @@ document.addEventListener("DOMContentLoaded", function () {
     `;
   }
 
-  // 1. Suntikkan Navbar & Offcanvas Drawer untuk Tablet/HP
+  // 1. Suntikkan Navbar Fixed-Top (dengan Live Code Compiler di samping Noer Fajrin) & Offcanvas Drawer
   const navbarEl = document.getElementById("app-navbar");
   if (navbarEl) {
+    const isCompilerActive = currentFile === "compiler.html";
     navbarEl.innerHTML = `
-      <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow-sm">
         <div class="container-fluid px-3">
           <div class="d-flex align-items-center gap-2">
             <button class="btn btn-outline-light btn-sm d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileSidebar" aria-label="Buka Daftar Materi">
@@ -164,9 +183,15 @@ document.addEventListener("DOMContentLoaded", function () {
               <i class="bi bi-cpu-fill text-primary me-2"></i> Halaman Belajar
             </a>
           </div>
-          <span class="navbar-text text-light small d-none d-md-inline">
-           Noer Fajrin
-          </span>
+          <div class="d-flex align-items-center gap-3">
+            <a href="${prefix}compiler.html" class="btn btn-sm ${isCompilerActive ? "btn-primary" : "btn-outline-light"} d-flex align-items-center">
+              <i class="bi bi-terminal-fill me-1"></i>
+              <span>Live Code Compiler</span>
+            </a>
+            <span class="navbar-text text-light small d-none d-md-inline border-start border-secondary ps-3">
+              Noer Fajrin
+            </span>
+          </div>
         </div>
       </nav>
 
@@ -189,5 +214,60 @@ document.addEventListener("DOMContentLoaded", function () {
   const sidebarEl = document.getElementById("app-sidebar");
   if (sidebarEl) {
     sidebarEl.innerHTML = buatMenuHTML("desktop");
+  }
+
+  // 3. Render Otomatis Grid Card Bab di Dashboard (jika sedang membuka index.html)
+  const dashboardGridEl = document.getElementById("dashboard-grid");
+  if (dashboardGridEl) {
+    dashboardGridEl.innerHTML = kurikulum.map((bab) => {
+      const linkPertama = `materi/${bab.sub[0].file}`;
+      const daftarSubHTML = bab.sub.map(s => `
+        <li>
+          <a href="materi/${s.file}" class="text-decoration-none text-secondary d-block py-1 small">
+            <i class="bi bi-play-circle text-primary me-1"></i> ${s.nama}
+          </a>
+        </li>
+      `).join("");
+
+      return `
+        <div class="col-12 col-md-6 col-xl-4">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body d-flex flex-column p-4">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <span class="badge bg-primary-subtle text-primary p-2 rounded-3">
+                  <i class="bi ${bab.ikon || 'bi-journal-text'} fs-5"></i>
+                </span>
+                <h6 class="fw-bold mb-0 text-dark">${bab.judul}</h6>
+              </div>
+              <p class="small text-muted mb-3">${bab.deskripsi || ''}</p>
+              <ul class="list-unstyled mb-3 border-top pt-2">
+                ${daftarSubHTML}
+              </ul>
+              <div class="mt-auto">
+                <a href="${linkPertama}" class="btn btn-outline-primary btn-sm w-100 fw-semibold">
+                  Mulai Belajar <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  // 4. Suntikkan Footer Fixed-Bottom ("made by Noer Fajrin")
+  const footerHTML = `
+    <footer class="app-footer fixed-bottom py-2 px-4 text-center shadow-sm">
+      <div class="container-fluid">
+        <span class="fw-semibold text-dark">made by <span class="text-primary">Noer Fajrin</span></span>
+      </div>
+    </footer>
+  `;
+
+  const footerEl = document.getElementById("app-footer");
+  if (footerEl) {
+    footerEl.innerHTML = footerHTML;
+  } else {
+    document.body.insertAdjacentHTML("beforeend", footerHTML);
   }
 });
