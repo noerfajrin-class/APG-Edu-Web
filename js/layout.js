@@ -161,7 +161,7 @@ document.addEventListener("DOMContentLoaded", function () {
               <i class="bi bi-list fs-5"></i>
             </button>
             <a class="navbar-brand fw-bold mb-0 d-flex align-items-center" href="${prefix}index.html">
-              <i class="bi bi-cpu-fill text-primary me-2"></i> APG-Edu 3D
+              <i class="bi bi-cpu-fill text-primary me-2"></i> Halaman Belajar
             </a>
           </div>
           <span class="navbar-text text-light small d-none d-md-inline">
