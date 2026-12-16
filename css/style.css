@@ -158,6 +158,15 @@ body {
   transition: opacity 0.25s ease-in-out;
 }
 
+/* Tinggi ekstra untuk Layout Tipe 3 (Full Materi & Rumus) */
+.slide-box-full {
+  min-height: clamp(320px, 48vh, 460px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  transition: opacity 0.25s ease-in-out;
+}
+
 .step-dot {
   width: 10px;
   height: 10px;
@@ -201,10 +210,6 @@ body {
 }
 
 @media (max-width: 575.98px) {
-  .nav-page-group .btn {
-    width: 100%;
-  }
-
   .card-header .btn {
     font-size: 0.78rem;
     padding: 0.35rem 0.6rem;
