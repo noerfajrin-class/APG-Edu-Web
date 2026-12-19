@@ -220,6 +220,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const navbarEl = document.getElementById("app-navbar");
   if (navbarEl) {
     const isCompilerActive = currentFile === "compiler.html";
+    const isFlowchartActive = currentFile === "flowchart.html";
     navbarEl.innerHTML = `
       <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top shadow-sm">
         <div class="container-fluid px-3">
@@ -228,15 +229,19 @@ document.addEventListener("DOMContentLoaded", function () {
               <i class="bi bi-list fs-5"></i>
             </button>
             <a class="navbar-brand fw-bold mb-0 d-flex align-items-center" href="${prefix}index.html">
-              <i class="bi bi-cpu-fill text-primary me-2"></i> Halaman Belajar
+              <i class="bi bi-cpu-fill text-primary me-2"></i> <span class="d-none d-sm-inline">Halaman Belajar</span>
             </a>
           </div>
-          <div class="d-flex align-items-center gap-3">
-            <a href="${prefix}compiler.html" class="btn btn-sm ${isCompilerActive ? "btn-primary" : "btn-outline-light"} d-flex align-items-center">
-              <i class="bi bi-terminal-fill me-1"></i>
-              <span>Live Code Compiler</span>
+          <div class="d-flex align-items-center gap-2">
+            <a href="${prefix}flowchart.html" class="btn btn-sm ${isFlowchartActive ? "btn-primary" : "btn-outline-light"} d-flex align-items-center" title="Live Flow Chart">
+              <i class="bi bi-diagram-3-fill me-sm-1"></i>
+              <span class="d-none d-sm-inline">Live Flow Chart</span>
             </a>
-            <span class="navbar-text text-light small d-none d-md-inline border-start border-secondary ps-3">
+            <a href="${prefix}compiler.html" class="btn btn-sm ${isCompilerActive ? "btn-primary" : "btn-outline-light"} d-flex align-items-center" title="Live Code Compiler">
+              <i class="bi bi-terminal-fill me-sm-1"></i>
+              <span class="d-none d-sm-inline">Live Code Compiler</span>
+            </a>
+            <span class="navbar-text text-light small d-none d-md-inline border-start border-secondary ps-3 ms-1">
               Noer Fajrin
             </span>
           </div>

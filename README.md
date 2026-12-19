@@ -8,12 +8,14 @@ Media belajar interaktif untuk mata kuliah **Logika & Pemrograman Komputer (Baha
 APG-Edu-Web/
 ├── index.html                  # Dashboard utama (Bab 1–12)
 ├── materi.html                 # Template dinamis materi (?id=...)
+├── flowchart.html              # Live Flow Chart editor + export PDF (Nama, NIM, Kelas)
 ├── compiler.html               # Halaman Live Lab Compiler (C / Python)
 ├── css/
 │   └── style.css               # Tema hijau tosca & styling komponen
 ├── js/
 │   ├── layout.js               # Data kurikulum, navbar, sidebar, dashboard, footer
-│   └── materi-engine.js        # Mesin slide & panel kondisional (animasi 2D/3D, compiler, fulltext)
+│   ├── materi-engine.js        # Mesin slide & panel kondisional (animasi 2D/3D, compiler, fulltext)
+│   └── flowchart-editor.js     # Editor flowchart SVG interaktif & ekspor PDF (jsPDF)
 └── component_materi/
     └── materi_1_1_pengertian_algoritma.js
 ```
