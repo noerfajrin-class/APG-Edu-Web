@@ -13,7 +13,8 @@ const kurikulum = [
       { nama: "1.2 Ciri & Fungsi Algoritma", id: "materi_1_2_ciri_dan_fungsi_algoritma" },
       { nama: "1.3 Pseudocode & Struktur Alur", id: "materi_1_3_pseudocode_dan_alur" },
       { nama: "1.4 Flowchart (Diagram Alir)", id: "materi_1_4_flowchart" },
-      { nama: "1.5 Struktur Dasar Program C", id: "materi_1_5_struktur_dasar_c" }
+      { nama: "1.5 Struktur Dasar Program C", id: "materi_1_5_struktur_dasar_c" },
+      { nama: "1.6 Tugas Bab 1", id: "materi_1_6_tugas_bab1" }
     ]
   },
   {

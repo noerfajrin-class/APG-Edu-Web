@@ -448,7 +448,7 @@ const daftarSlide = [
       </div>
     `
   },
-  {
+ {
     html: `
       <div class="py-2">
         <h5 class="fw-bold text-primary mb-2">
@@ -460,12 +460,16 @@ const daftarSlide = [
         <div class="row g-3 align-items-start">
           <div class="col-md-7 text-center">
             <div class="p-2 bg-light rounded border overflow-auto">
-              <svg width="430" height="530" viewBox="0 0 430 530">
+              <svg width="490" height="535" viewBox="0 0 490 535">
                 <defs>
                   <marker id="arrAtm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
                     <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
                   </marker>
+                  <marker id="arrAtmGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/>
+                  </marker>
                 </defs>
+
                 <!-- Mulai -->
                 <rect x="130" y="6" width="110" height="30" rx="15" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
                 <text x="185" y="25" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e">Mulai</text>
@@ -488,19 +492,19 @@ const daftarSlide = [
 
                 <!-- Tidak -> percobaan++ -->
                 <polyline points="262,202 315,202" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrAtm)"/>
-                <text x="276" y="195" font-size="10" font-weight="bold" fill="#dc2626">Tidak</text>
+                <text x="275" y="195" font-size="10" font-weight="bold" fill="#dc2626">Tidak</text>
                 <rect x="317" y="184" width="102" height="36" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
                 <text x="368" y="200" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1e40af">percobaan =</text>
                 <text x="368" y="213" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1e40af">percobaan + 1</text>
                 <line x1="368" y1="220" x2="368" y2="246" stroke="#334155" stroke-width="1.8" marker-end="url(#arrAtm)"/>
 
                 <!-- Decision percobaan < 3 -->
-                <polygon points="368,248 422,276 368,304 314,276" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+                <polygon points="368,248 426,276 368,304 310,276" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
                 <text x="368" y="279" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#9d174d">percobaan &lt; 3?</text>
 
-                <!-- Ya -> Loop kembali ke Input PIN -->
-                <polyline points="368,248 368,136 260,136" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arrAtm)"/>
-                <text x="374" y="160" font-size="9.5" font-weight="bold" fill="#059669">Ya</text>
+                <!-- Ya -> Loop lewat SISI KANAN LUAR (x=462) agar tidak menabrak kotak -->
+                <polyline points="426,276 462,276 462,136 260,136" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arrAtmGreen)"/>
+                <text x="434" y="268" font-size="9.5" font-weight="bold" fill="#059669">Ya</text>
 
                 <!-- Tidak -> Kartu Terblokir -->
                 <line x1="368" y1="304" x2="368" y2="338" stroke="#334155" stroke-width="1.8" marker-end="url(#arrAtm)"/>
