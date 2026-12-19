@@ -188,15 +188,9 @@
             <label class="form-label small fw-semibold mb-1">Warna</label>
             <div id="propColorPalette" class="d-flex flex-wrap gap-2"></div>
           </div>
-          <div class="row g-2 mb-3">
-            <div class="col-6">
-              <label for="propNodeW" class="form-label small fw-semibold mb-1">Lebar</label>
-              <input id="propNodeW" type="number" class="form-control form-control-sm" min="48" max="420" step="10" onchange="updateSelectedNodeSize()">
-            </div>
-            <div class="col-6">
-              <label for="propNodeH" class="form-label small fw-semibold mb-1">Tinggi</label>
-              <input id="propNodeH" type="number" class="form-control form-control-sm" min="40" max="260" step="10" onchange="updateSelectedNodeSize()">
-            </div>
+          <div class="alert alert-light border py-2 px-2 small text-muted mb-3">
+            <i class="bi bi-arrows-angle-expand text-primary me-1"></i>
+            Tarik <strong>sudut kanan bawah</strong> simbol dengan mouse untuk mengubah ukuran.
           </div>
           <div class="d-grid gap-2">
             <button type="button" class="btn btn-outline-primary btn-sm" onclick="mulaiSambungDariTerpilih()">
