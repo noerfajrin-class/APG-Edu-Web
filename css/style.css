@@ -322,6 +322,23 @@ body {
   transform-origin: top left;
 }
 
+.fc-empty-hint {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.fc-empty-hint > div {
+  max-width: 340px;
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 1px dashed #99f6e4;
+  border-radius: 0.75rem;
+}
+
 #fcSvg {
   display: block;
   background-color: #ffffff;

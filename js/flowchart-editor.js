@@ -6,8 +6,7 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 const CANVAS_W = 1400;
 const CANVAS_H = 1000;
 const GRID_SIZE = 10;
-const STORAGE_KEY_DRAFT = "apg_edu_flowchart_draft_v1";
-const STORAGE_KEY_STUDENT = "apg_edu_flowchart_student_v1";
+const LEGACY_STORAGE_KEYS = ["apg_edu_flowchart_draft_v1", "apg_edu_flowchart_student_v1"];
 
 const SHAPE_DEFAULTS = {
   terminator: { w: 160, h: 58, text: "Mulai", fill: "#ccfbf1", stroke: "#0d9488" },
@@ -127,24 +126,14 @@ function pushHistory() {
 }
 
 function saveDraftLocal() {
-  try {
-    localStorage.setItem(STORAGE_KEY_DRAFT, JSON.stringify(cloneData()));
-    updateStatusBar();
-  } catch (_) {}
+  // Tidak menyimpan ke localStorage agar setiap reload bersih & independen antar pengguna.
+  updateStatusBar();
 }
 
-function loadDraftLocal() {
+function clearLegacyStorage() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY_DRAFT);
-    if (!raw) return false;
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed.nodes) && Array.isArray(parsed.edges)) {
-      state.nodes = parsed.nodes;
-      state.edges = parsed.edges;
-      return true;
-    }
+    LEGACY_STORAGE_KEYS.forEach(key => localStorage.removeItem(key));
   } catch (_) {}
-  return false;
 }
 
 function updateUndoRedoButtons() {
@@ -509,6 +498,8 @@ function render() {
 
   syncPropertiesPanel();
   updateStatusBar();
+  const emptyHint = document.getElementById("fcEmptyHint");
+  if (emptyHint) emptyHint.classList.toggle("d-none", state.nodes.length > 0);
 }
 
 function getSvgPoint(clientX, clientY) {
@@ -1162,13 +1153,7 @@ function bukaModalDownloadPDF() {
   const form = document.getElementById("formDownloadPDF");
   if (form) form.classList.remove("was-validated");
 
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_STUDENT) || "{}");
-    if (saved.nama && !document.getElementById("pdfNama").value) document.getElementById("pdfNama").value = saved.nama;
-    if (saved.nim && !document.getElementById("pdfNim").value) document.getElementById("pdfNim").value = saved.nim;
-    if (saved.kelas && !document.getElementById("pdfKelas").value) document.getElementById("pdfKelas").value = saved.kelas;
-  } catch (_) {}
-
+  // Kosongkan identitas tiap kali modal dibuka setelah reload agar tidak tercampur dengan pengguna lain
   updatePreviewNamaFile();
   if (!pdfModalInstance) {
     pdfModalInstance = new bootstrap.Modal(document.getElementById("modalDownloadPDF"));
@@ -1287,8 +1272,6 @@ async function generateAndDownloadPDF(event) {
     btn.disabled = true;
     btn.innerHTML = `<span class="spinner-border spinner-border-sm me-1"></span>Membuat PDF...`;
 
-    localStorage.setItem(STORAGE_KEY_STUDENT, JSON.stringify({ nama, nim, kelas }));
-
     const bb = hitungBoundingBox();
     const svgStr = buildStandaloneSVG(bb);
     const png = await renderSvgToPng(svgStr, bb.width, bb.height);
@@ -1388,16 +1371,15 @@ async function generateAndDownloadPDF(event) {
 // INISIALISASI EVENT & STARTUP
 // =========================================================================
 document.addEventListener("DOMContentLoaded", function () {
+  clearLegacyStorage();
   renderColorPalette();
 
-  if (!loadDraftLocal()) {
-    // Tampilkan contoh default agar mahasiswa langsung paham cara kerjanya
-    state.nodes = JSON.parse(JSON.stringify(TEMPLATES.tukar_gelas.nodes));
-    state.edges = JSON.parse(JSON.stringify(TEMPLATES.tukar_gelas.edges));
-  }
+  // Mulai dengan kanvas kosong setiap halaman dibuka atau di-reload
+  state.nodes = [];
+  state.edges = [];
+  state.selected = null;
 
   render();
-  fokusKeKonten();
 
   const svg = document.getElementById("fcSvg");
   svg.addEventListener("pointerdown", e => {
