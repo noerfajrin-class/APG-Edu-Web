@@ -2,6 +2,22 @@
    Konten Materi & Simulasi 3D - Sub-Bab 1.1 Pengertian Algoritma
    ========================================================================== */
 
+const materiConfig = {
+  tipe: "animasi",
+  modeAnimasi: "3d",
+  animasi: {
+    mode: "3d",
+    judul: "Simulasi 3D: Gelas A, Gelas B, dan Gelas C (Sementara)",
+    infoAwal: "Kondisi Awal: Gelas A berisi Air Biru, Gelas B berisi Air Oranye, dan Gelas C Kosong.",
+    kontrol: [
+      { label: "Putar Otomatis", icon: "bi-play-fill", variant: "btn-primary", onClick: "jalankanSimulasiOtomatis()" },
+      { label: "Langkah Demi Langkah", icon: "bi-skip-forward-fill", variant: "btn-outline-primary", onClick: "jalankanSatuLangkah()" },
+      { label: "Reset", icon: "bi-arrow-counterclockwise", variant: "btn-secondary", onClick: "resetGelas()" }
+    ],
+    init: initSimulasi1_1
+  }
+};
+
 const daftarSlide = [
   {
     html: `
@@ -75,32 +91,25 @@ const daftarSlide = [
 
 // =========================================================================
 // SIMULASI 3D: MEMINDAHKAN / MENUKAR AIR GELAS A & B DENGAN GELAS C
+// (Diinisialisasi secara lazy saat panel Simulasi 3D pertama kali dibuka)
 // =========================================================================
-const container = document.getElementById("canvas-3d");
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(45, 800 / 380, 0.1, 1000);
-const renderer = new THREE.WebGLRenderer({ antialias: true });
-container.appendChild(renderer.domElement);
+const WARNA_BIRU = 0x0ea5e9;
+const WARNA_ORANYE = 0xf97316;
+
+let container, scene, camera, renderer;
+let gelasA, gelasB, gelasC, streamMesh;
+let simulasiSiap = false;
+let langkahSaatIni = 0;
+let sedangAnimasi = false;
 
 function sesuaikanUkuranCanvas3D() {
+  if (!simulasiSiap || !container || !camera || !renderer) return;
   if (container.clientWidth > 0 && container.clientHeight > 0) {
     camera.aspect = container.clientWidth / container.clientHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(container.clientWidth, container.clientHeight);
   }
 }
-
-scene.add(new THREE.AmbientLight(0xffffff, 0.75));
-const dirLight = new THREE.DirectionalLight(0xffffff, 0.9);
-dirLight.position.set(5, 12, 8);
-scene.add(dirLight);
-
-const gridHelper = new THREE.GridHelper(16, 16, 0x334155, 0x1e293b);
-gridHelper.position.y = -1.6;
-scene.add(gridHelper);
-
-camera.position.set(0, 2.6, 10.5);
-camera.lookAt(0, 0.2, 0);
 
 function buatLabelGelas(judul, subjudul) {
   const canvas = document.createElement("canvas");
@@ -155,22 +164,50 @@ function buatGelas3D(posX, judul, subjudul, warnaAir) {
   return { group, liquidMesh, posAwalX: posX };
 }
 
-const WARNA_BIRU = 0x0ea5e9;
-const WARNA_ORANYE = 0xf97316;
+function initSimulasi1_1() {
+  if (simulasiSiap) return;
+  container = document.getElementById("canvas-3d");
+  if (!container || typeof THREE === "undefined") return;
 
-const gelasA = buatGelas3D(-3.6, "GELAS A", "(Air Biru)", WARNA_BIRU);
-const gelasB = buatGelas3D(0, "GELAS B", "(Air Oranye)", WARNA_ORANYE);
-const gelasC = buatGelas3D(3.6, "GELAS C", "(Sementara)", null);
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(45, 800 / 380, 0.1, 1000);
+  renderer = new THREE.WebGLRenderer({ antialias: true });
+  container.innerHTML = "";
+  container.appendChild(renderer.domElement);
 
-const streamMesh = new THREE.Mesh(
-  new THREE.CylinderGeometry(0.08, 0.08, 2.2, 16),
-  new THREE.MeshStandardMaterial({ color: WARNA_BIRU })
-);
-streamMesh.visible = false;
-scene.add(streamMesh);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+  const dirLight = new THREE.DirectionalLight(0xffffff, 0.9);
+  dirLight.position.set(5, 12, 8);
+  scene.add(dirLight);
 
-let langkahSaatIni = 0;
-let sedangAnimasi = false;
+  const gridHelper = new THREE.GridHelper(16, 16, 0x334155, 0x1e293b);
+  gridHelper.position.y = -1.6;
+  scene.add(gridHelper);
+
+  camera.position.set(0, 2.6, 10.5);
+  camera.lookAt(0, 0.2, 0);
+
+  gelasA = buatGelas3D(-3.6, "GELAS A", "(Air Biru)", WARNA_BIRU);
+  gelasB = buatGelas3D(0, "GELAS B", "(Air Oranye)", WARNA_ORANYE);
+  gelasC = buatGelas3D(3.6, "GELAS C", "(Sementara)", null);
+
+  streamMesh = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.08, 0.08, 2.2, 16),
+    new THREE.MeshStandardMaterial({ color: WARNA_BIRU })
+  );
+  streamMesh.visible = false;
+  scene.add(streamMesh);
+
+  simulasiSiap = true;
+  sesuaikanUkuranCanvas3D();
+  window.addEventListener("resize", sesuaikanUkuranCanvas3D);
+
+  function animate() {
+    requestAnimationFrame(animate);
+    renderer.render(scene, camera);
+  }
+  animate();
+}
 
 function tidur(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
@@ -178,7 +215,8 @@ function tidur(ms) {
 
 async function animasiTuang(sumber, tujuan, warnaCairan, pesanLangkah) {
   sedangAnimasi = true;
-  document.getElementById("info3d").innerHTML = pesanLangkah;
+  const infoEl = document.getElementById("info3d");
+  if (infoEl) infoEl.innerHTML = pesanLangkah;
 
   const arah = sumber.posAwalX < tujuan.posAwalX ? -1 : 1;
   const targetX = tujuan.posAwalX + (arah * 1.15);
@@ -227,7 +265,7 @@ async function animasiTuang(sumber, tujuan, warnaCairan, pesanLangkah) {
 }
 
 async function jalankanSatuLangkah() {
-  if (sedangAnimasi) return;
+  if (!simulasiSiap || sedangAnimasi) return;
 
   if (langkahSaatIni === 0) {
     await animasiTuang(
@@ -248,12 +286,13 @@ async function jalankanSatuLangkah() {
     );
     langkahSaatIni = 3;
   } else {
-    document.getElementById("info3d").innerHTML = "Simulasi selesai. Klik <strong>Reset</strong> untuk mengulang dari awal.";
+    const infoEl = document.getElementById("info3d");
+    if (infoEl) infoEl.innerHTML = "Simulasi selesai. Klik <strong>Reset</strong> untuk mengulang dari awal.";
   }
 }
 
 async function jalankanSimulasiOtomatis() {
-  if (sedangAnimasi) return;
+  if (!simulasiSiap || sedangAnimasi) return;
   if (langkahSaatIni >= 3) resetGelas();
   while (langkahSaatIni < 3) {
     await jalankanSatuLangkah();
@@ -262,7 +301,7 @@ async function jalankanSimulasiOtomatis() {
 }
 
 function resetGelas() {
-  if (sedangAnimasi) return;
+  if (!simulasiSiap || sedangAnimasi) return;
   langkahSaatIni = 0;
   streamMesh.visible = false;
 
@@ -281,13 +320,6 @@ function resetGelas() {
 
   gelasC.liquidMesh.visible = false;
 
-  document.getElementById("info3d").innerHTML = "Kondisi Awal: Gelas A berisi Air Biru, Gelas B berisi Air Oranye, dan Gelas C Kosong.";
+  const infoEl = document.getElementById("info3d");
+  if (infoEl) infoEl.innerHTML = "Kondisi Awal: Gelas A berisi Air Biru, Gelas B berisi Air Oranye, dan Gelas C Kosong.";
 }
-
-window.addEventListener("resize", sesuaikanUkuranCanvas3D);
-
-function animate() {
-  requestAnimationFrame(animate);
-  renderer.render(scene, camera);
-}
-animate();

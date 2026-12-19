@@ -183,11 +183,29 @@ body {
   background: var(--primary-color);
 }
 
-/* Kanvas Simulasi 3D Responsif */
+/* Badge Tipe Materi di Sidebar, Dashboard & Header */
+.tipe-badge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 0.2em 0.45em;
+  letter-spacing: 0.02em;
+}
+
+/* Kanvas Simulasi 3D & 2D Responsif */
 #canvas-3d {
   width: 100%;
   height: clamp(260px, 46vh, 430px);
   background: radial-gradient(circle at center, #0f292e 0%, #041316 100%);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  position: relative;
+}
+
+#canvas-2d {
+  width: 100%;
+  min-height: clamp(240px, 40vh, 380px);
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
   border-radius: 0.5rem;
   overflow: hidden;
   position: relative;

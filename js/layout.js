@@ -9,11 +9,11 @@ const kurikulum = [
     deskripsi: "Konsep dasar algoritma, ciri-ciri, pseudocode, flowchart, dan struktur program C.",
     ikon: "bi-diagram-3-fill",
     sub: [
-      { nama: "1.1 Pengertian Algoritma", file: "materi_1_1_pengertian_algoritma.html" },
-      { nama: "1.2 Ciri & Fungsi Algoritma", file: "materi_1_2_ciri_dan_fungsi_algoritma.html" },
-      { nama: "1.3 Pseudocode & Struktur Alur", file: "materi_1_3_pseudocode_dan_alur.html" },
-      { nama: "1.4 Flowchart (Diagram Alir)", file: "materi_1_4_flowchart.html" },
-      { nama: "1.5 Struktur Dasar Program C", file: "materi_1_5_struktur_dasar_c.html" }
+      { nama: "1.1 Pengertian Algoritma", id: "materi_1_1_pengertian_algoritma", tipe: "animasi", modeAnimasi: "3d" },
+      { nama: "1.2 Ciri & Fungsi Algoritma", id: "materi_1_2_ciri_dan_fungsi_algoritma" },
+      { nama: "1.3 Pseudocode & Struktur Alur", id: "materi_1_3_pseudocode_dan_alur" },
+      { nama: "1.4 Flowchart (Diagram Alir)", id: "materi_1_4_flowchart" },
+      { nama: "1.5 Struktur Dasar Program C", id: "materi_1_5_struktur_dasar_c" }
     ]
   },
   {
@@ -22,9 +22,9 @@ const kurikulum = [
     deskripsi: "Penyimpanan memori variabel, konstanta, tipe data dasar C, dan operasi aritmatika/logika.",
     ikon: "bi-box-seam-fill",
     sub: [
-      { nama: "2.1 Variabel & Konstanta", file: "materi_2_1_variabel_konstanta.html" },
-      { nama: "2.2 Tipe Data Dasar C", file: "materi_2_2_tipe_data.html" },
-      { nama: "2.3 Operator Aritmatika & Logika", file: "materi_2_3_operator.html" }
+      { nama: "2.1 Variabel & Konstanta", id: "materi_2_1_variabel_konstanta" },
+      { nama: "2.2 Tipe Data Dasar C", id: "materi_2_2_tipe_data" },
+      { nama: "2.3 Operator Aritmatika & Logika", id: "materi_2_3_operator" }
     ]
   },
   {
@@ -33,7 +33,7 @@ const kurikulum = [
     deskripsi: "Interaksi pengguna dengan program melalui fungsi standar printf() dan scanf().",
     ikon: "bi-arrow-left-right",
     sub: [
-      { nama: "3.1 Fungsi printf() & scanf()", file: "materi_3_1_input_output.html" }
+      { nama: "3.1 Fungsi printf() & scanf()", id: "materi_3_1_input_output" }
     ]
   },
   {
@@ -42,8 +42,8 @@ const kurikulum = [
     deskripsi: "Pengambilan keputusan logis menggunakan struktur kondisi if-else dan switch-case.",
     ikon: "bi-signpost-split-fill",
     sub: [
-      { nama: "4.1 Struktur if - else", file: "materi_4_1_if_else.html" },
-      { nama: "4.2 Struktur switch - case", file: "materi_4_2_switch_case.html" }
+      { nama: "4.1 Struktur if - else", id: "materi_4_1_if_else" },
+      { nama: "4.2 Struktur switch - case", id: "materi_4_2_switch_case" }
     ]
   },
   {
@@ -52,8 +52,8 @@ const kurikulum = [
     deskripsi: "Eksekusi instruksi berulang secara efisien dengan for, while, dan do-while.",
     ikon: "bi-arrow-repeat",
     sub: [
-      { nama: "5.1 Perulangan for", file: "materi_5_1_loop_for.html" },
-      { nama: "5.2 Perulangan while & do-while", file: "materi_5_2_loop_while.html" }
+      { nama: "5.1 Perulangan for", id: "materi_5_1_loop_for" },
+      { nama: "5.2 Perulangan while & do-while", id: "materi_5_2_loop_while" }
     ]
   },
   {
@@ -62,8 +62,8 @@ const kurikulum = [
     deskripsi: "Struktur penyimpanan kumpulan data bertipe sama dalam indeks 1 dimensi dan matriks 2 dimensi.",
     ikon: "bi-grid-3x3-gap-fill",
     sub: [
-      { nama: "6.1 Array 1 Dimensi", file: "materi_6_1_array_1d.html" },
-      { nama: "6.2 Array 2 Dimensi (Matriks)", file: "materi_6_2_array_2d.html" }
+      { nama: "6.1 Array 1 Dimensi", id: "materi_6_1_array_1d" },
+      { nama: "6.2 Array 2 Dimensi (Matriks)", id: "materi_6_2_array_2d" }
     ]
   },
   {
@@ -72,7 +72,7 @@ const kurikulum = [
     deskripsi: "Pemrograman modular dengan membagi program menjadi fungsi dan pengiriman parameter.",
     ikon: "bi-puzzle-fill",
     sub: [
-      { nama: "7.1 Fungsi & Parameter", file: "materi_7_1_fungsi.html" }
+      { nama: "7.1 Fungsi & Parameter", id: "materi_7_1_fungsi" }
     ]
   },
   {
@@ -81,7 +81,7 @@ const kurikulum = [
     deskripsi: "Pengolahan rangkaian karakter (char array) dan fungsi manipulasi teks standar.",
     ikon: "bi-fonts",
     sub: [
-      { nama: "8.1 Manipulasi String", file: "materi_8_1_string.html" }
+      { nama: "8.1 Manipulasi String", id: "materi_8_1_string" }
     ]
   },
   {
@@ -90,7 +90,7 @@ const kurikulum = [
     deskripsi: "Visualisasi alamat memori RAM dan penggunaan variabel penunjuk (pointer).",
     ikon: "bi-cursor-fill",
     sub: [
-      { nama: "9.1 Konsep Dasar Pointer", file: "materi_9_1_pointer.html" }
+      { nama: "9.1 Konsep Dasar Pointer", id: "materi_9_1_pointer" }
     ]
   },
   {
@@ -99,7 +99,7 @@ const kurikulum = [
     deskripsi: "Mengelompokkan berbagai tipe data yang berbeda ke dalam satu tipe data bentukan.",
     ikon: "bi-card-list",
     sub: [
-      { nama: "10.1 Tipe Data Bentukan Struct", file: "materi_10_1_struct.html" }
+      { nama: "10.1 Tipe Data Bentukan Struct", id: "materi_10_1_struct" }
     ]
   },
   {
@@ -108,8 +108,8 @@ const kurikulum = [
     deskripsi: "Algoritma pengurutan data (Bubble & Selection Sort) serta pencarian (Sequential & Binary).",
     ikon: "bi-sort-numeric-down",
     sub: [
-      { nama: "11.1 Bubble Sort & Selection Sort", file: "materi_11_1_sorting.html" },
-      { nama: "11.2 Sequential & Binary Search", file: "materi_11_2_searching.html" }
+      { nama: "11.1 Bubble Sort & Selection Sort", id: "materi_11_1_sorting" },
+      { nama: "11.2 Sequential & Binary Search", id: "materi_11_2_searching" }
     ]
   },
   {
@@ -118,28 +118,74 @@ const kurikulum = [
     deskripsi: "Simulasi struktur data tumpukan (LIFO) dan antrean (FIFO) secara visual.",
     ikon: "bi-layers-fill",
     sub: [
-      { nama: "12.1 Struktur Data Stack (LIFO)", file: "materi_12_1_stack.html" },
-      { nama: "12.2 Struktur Data Queue (FIFO)", file: "materi_12_2_queue.html" }
+      { nama: "12.1 Struktur Data Stack (LIFO)", id: "materi_12_1_stack" },
+      { nama: "12.2 Struktur Data Queue (FIFO)", id: "materi_12_2_queue" }
     ]
   }
 ];
 
+function cariSubBab(materiId) {
+  for (let i = 0; i < kurikulum.length; i++) {
+    const bab = kurikulum[i];
+    const subIdx = bab.sub.findIndex(s => s.id === materiId);
+    if (subIdx !== -1) {
+      return {
+        bab,
+        babIndex: i,
+        sub: bab.sub[subIdx],
+        subIndex: subIdx
+      };
+    }
+  }
+  return null;
+}
+
+function getBadgeTipeMateri(sub) {
+  if (!sub || !sub.tipe) return "";
+  const tipeList = Array.isArray(sub.tipe) ? sub.tipe : [sub.tipe];
+  const badges = [];
+
+  if (tipeList.includes("animasi")) {
+    const label = sub.modeAnimasi === "2d" ? "2D" : "3D";
+    badges.push(`<span class="badge bg-primary-subtle text-primary tipe-badge">${label}</span>`);
+  }
+  if (tipeList.includes("compiler")) {
+    badges.push(`<span class="badge bg-success-subtle text-success tipe-badge">Lab</span>`);
+  }
+  if (tipeList.includes("fulltext")) {
+    badges.push(`<span class="badge bg-secondary-subtle text-secondary tipe-badge">Teori</span>`);
+  }
+  return badges.length ? `<span class="ms-auto d-inline-flex gap-1 flex-shrink-0">${badges.join("")}</span>` : "";
+}
+
+function getMateriUrl(materiId, prefix = "") {
+  return `${prefix}materi.html?id=${encodeURIComponent(materiId)}`;
+}
+
 document.addEventListener("DOMContentLoaded", function () {
-  const isSubPage = window.location.pathname.includes("/materi/");
-  const prefix = isSubPage ? "../" : "";
-  const materiPrefix = isSubPage ? "" : "materi/";
+  const isLegacySubPage = window.location.pathname.includes("/materi/");
+  const prefix = isLegacySubPage ? "../" : "";
   const currentFile = window.location.pathname.split("/").pop() || "index.html";
+  const urlParams = new URLSearchParams(window.location.search);
+  const currentMateriId = currentFile === "materi.html"
+    ? (urlParams.get("id") || kurikulum[0].sub[0].id)
+    : (isLegacySubPage ? currentFile.replace(/\.html$/i, "") : "");
 
   function buatMenuHTML(suffixId) {
     const parentId = `accordion-${suffixId}`;
 
     let accordionItems = kurikulum.map((bab, idx) => {
-      const isBabAktif = bab.sub.some(s => s.file === currentFile) || (!isSubPage && idx === 0);
+      const isBabAktif = bab.sub.some(s => s.id === currentMateriId) || (!currentMateriId && idx === 0);
       const collapseId = `collapse-${bab.id}-${suffixId}`;
 
       const subLinks = bab.sub.map(s => {
-        const activeClass = (s.file === currentFile) ? "active" : "";
-        return `<a href="${materiPrefix}${s.file}" class="sidebar-link ${activeClass}">${s.nama}</a>`;
+        const activeClass = (s.id === currentMateriId) ? "active" : "";
+        return `
+          <a href="${getMateriUrl(s.id, prefix)}" class="sidebar-link d-flex align-items-center gap-1 ${activeClass}">
+            <span class="text-truncate">${s.nama}</span>
+            ${activeClass ? "" : getBadgeTipeMateri(s)}
+          </a>
+        `;
       }).join("");
 
       return `
@@ -222,11 +268,13 @@ document.addEventListener("DOMContentLoaded", function () {
   const dashboardGridEl = document.getElementById("dashboard-grid");
   if (dashboardGridEl) {
     dashboardGridEl.innerHTML = kurikulum.map((bab) => {
-      const linkPertama = `materi/${bab.sub[0].file}`;
+      const linkPertama = getMateriUrl(bab.sub[0].id);
       const daftarSubHTML = bab.sub.map(s => `
         <li>
-          <a href="materi/${s.file}" class="text-decoration-none text-secondary d-block py-1 small">
-            <i class="bi bi-play-circle text-primary me-1"></i> ${s.nama}
+          <a href="${getMateriUrl(s.id)}" class="text-decoration-none text-secondary d-flex align-items-center gap-1 py-1 small">
+            <i class="bi bi-play-circle text-primary me-1 flex-shrink-0"></i>
+            <span class="text-truncate">${s.nama}</span>
+            ${getBadgeTipeMateri(s)}
           </a>
         </li>
       `).join("");
