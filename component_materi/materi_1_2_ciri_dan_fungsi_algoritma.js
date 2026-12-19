@@ -12,7 +12,6 @@ const daftarSlide = [
     html: `
       <div class="text-center py-4">
         <div class="display-6 text-primary mb-3"><i class="bi bi-check2-square"></i></div>
-        <h4 class="fw-bold text-dark">1.2 Ciri & Fungsi Algoritma</h4>
         <p class="text-muted mx-auto mb-3" style="max-width: 560px;">
           Tidak semua urutan langkah bisa disebut algoritma. Pada bagian ini, kita akan mempelajari <strong>5 ciri utama</strong> menurut Donald Knuth serta <strong>fungsi penting</strong> algoritma dalam pemrograman.
         </p>
