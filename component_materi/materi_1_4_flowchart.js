@@ -447,5 +447,239 @@ const daftarSlide = [
         </div>
       </div>
     `
+  },
+  {
+    html: `
+      <div class="py-2">
+        <h5 class="fw-bold text-primary mb-2">
+          <i class="bi bi-4-square-fill me-2"></i>Contoh 4 (Kompleks): Menarik Uang di ATM
+        </h5>
+        <p class="small text-muted mb-2">
+          Melibatkan <strong>banyak variabel</strong> (<code>pin</code>, <code>pinBenar</code>, <code>percobaan</code>, <code>saldo</code>, <code>jumlahTarik</code>, <code>sisaSaldo</code>), validasi perulangan PIN (maksimal 3 kali), dan pengecekan saldo.
+        </p>
+        <div class="row g-3 align-items-start">
+          <div class="col-md-7 text-center">
+            <div class="p-2 bg-light rounded border overflow-auto">
+              <svg width="430" height="530" viewBox="0 0 430 530">
+                <defs>
+                  <marker id="arrAtm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+                  </marker>
+                </defs>
+                <!-- Mulai -->
+                <rect x="130" y="6" width="110" height="30" rx="15" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+                <text x="185" y="25" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e">Mulai</text>
+                <line x1="185" y1="36" x2="185" y2="54" stroke="#334155" stroke-width="1.8" marker-end="url(#arrAtm)"/>
+
+                <!-- Preparation -->
+                <polygon points="88,56 282,56 296,78 282,100 88,100 74,78" fill="#cffafe" stroke="#0891b2" stroke-width="2"/>
+                <text x="185" y="75" text-anchor="middle" font-size="10" font-weight="bold" fill="#155e75">percobaan = 0, pinBenar = 1234</text>
+                <text x="185" y="90" text-anchor="middle" font-size="10" font-weight="bold" fill="#155e75">saldo = 500000</text>
+                <line x1="185" y1="100" x2="185" y2="118" stroke="#334155" stroke-width="1.8" marker-end="url(#arrAtm)"/>
+
+                <!-- Input PIN -->
+                <polygon points="118,120 264,120 250,152 104,152" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                <text x="185" y="140" text-anchor="middle" font-size="11" font-weight="bold" fill="#92400e">Input pin</text>
+                <line x1="185" y1="152" x2="185" y2="170" stroke="#334155" stroke-width="1.8" marker-end="url(#arrAtm)"/>
+
+                <!-- Decision Cek PIN -->
+                <polygon points="185,172 262,202 185,232 108,202" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+                <text x="185" y="206" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#9d174d">pin == pinBenar ?</text>
+
+                <!-- Tidak -> percobaan++ -->
+                <polyline points="262,202 315,202" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrAtm)"/>
+                <text x="276" y="195" font-size="10" font-weight="bold" fill="#dc2626">Tidak</text>
+                <rect x="317" y="184" width="102" height="36" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+                <text x="368" y="200" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1e40af">percobaan =</text>
+                <text x="368" y="213" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1e40af">percobaan + 1</text>
+                <line x1="368" y1="220" x2="368" y2="246" stroke="#334155" stroke-width="1.8" marker-end="url(#arrAtm)"/>
+
+                <!-- Decision percobaan < 3 -->
+                <polygon points="368,248 422,276 368,304 314,276" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+                <text x="368" y="279" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#9d174d">percobaan &lt; 3?</text>
+
+                <!-- Ya -> Loop kembali ke Input PIN -->
+                <polyline points="368,248 368,136 260,136" fill="none" stroke="#059669" stroke-width="1.8" marker-end="url(#arrAtm)"/>
+                <text x="374" y="160" font-size="9.5" font-weight="bold" fill="#059669">Ya</text>
+
+                <!-- Tidak -> Kartu Terblokir -->
+                <line x1="368" y1="304" x2="368" y2="338" stroke="#334155" stroke-width="1.8" marker-end="url(#arrAtm)"/>
+                <text x="374" y="324" font-size="9.5" font-weight="bold" fill="#dc2626">Tidak</text>
+                <polygon points="318,340 424,340 412,374 306,374" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                <text x="365" y="355" text-anchor="middle" font-size="9" font-weight="bold" fill="#92400e">Output "Kartu</text>
+                <text x="365" y="367" text-anchor="middle" font-size="9" font-weight="bold" fill="#92400e">Diblokir!"</text>
+                <polyline points="365,374 365,505 242,505" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrAtm)"/>
+
+                <!-- PIN Ya -> Input jumlahTarik -->
+                <line x1="185" y1="232" x2="185" y2="254" stroke="#334155" stroke-width="1.8" marker-end="url(#arrAtm)"/>
+                <text x="192" y="246" font-size="10" font-weight="bold" fill="#059669">Ya</text>
+                <polygon points="108,256 274,256 260,288 94,288" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                <text x="185" y="276" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#92400e">Input jumlahTarik</text>
+                <line x1="185" y1="288" x2="185" y2="306" stroke="#334155" stroke-width="1.8" marker-end="url(#arrAtm)"/>
+
+                <!-- Decision Cek Saldo -->
+                <polygon points="185,308 268,338 185,368 102,338" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+                <text x="185" y="335" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#9d174d">jumlahTarik</text>
+                <text x="185" y="348" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#9d174d">&lt;= saldo ?</text>
+
+                <!-- Tidak -> Saldo Tidak Cukup -->
+                <polyline points="102,338 56,338 56,386" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrAtm)"/>
+                <text x="64" y="331" font-size="9.5" font-weight="bold" fill="#dc2626">Tidak</text>
+                <polygon points="14,388 106,388 96,422 4,422" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                <text x="55" y="403" text-anchor="middle" font-size="9" font-weight="bold" fill="#92400e">Output "Saldo</text>
+                <text x="55" y="415" text-anchor="middle" font-size="9" font-weight="bold" fill="#92400e">Tidak Cukup"</text>
+                <polyline points="55,422 55,505 128,505" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrAtm)"/>
+
+                <!-- Ya -> Hitung sisaSaldo -->
+                <line x1="185" y1="368" x2="185" y2="386" stroke="#334155" stroke-width="1.8" marker-end="url(#arrAtm)"/>
+                <text x="192" y="381" font-size="10" font-weight="bold" fill="#059669">Ya</text>
+                <rect x="114" y="388" width="142" height="36" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+                <text x="185" y="404" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1e40af">sisaSaldo = saldo -</text>
+                <text x="185" y="417" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1e40af">jumlahTarik</text>
+                <line x1="185" y1="424" x2="185" y2="440" stroke="#334155" stroke-width="1.8" marker-end="url(#arrAtm)"/>
+
+                <!-- Output Uang & Struk -->
+                <polygon points="108,442 272,442 258,474 94,474" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                <text x="185" y="456" text-anchor="middle" font-size="9" font-weight="bold" fill="#92400e">Output Uang, Struk</text>
+                <text x="185" y="468" text-anchor="middle" font-size="9" font-weight="bold" fill="#92400e">&amp; sisaSaldo</text>
+                <line x1="185" y1="474" x2="185" y2="488" stroke="#334155" stroke-width="1.8" marker-end="url(#arrAtm)"/>
+
+                <!-- Selesai -->
+                <rect x="130" y="490" width="110" height="30" rx="15" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+                <text x="185" y="509" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e">Selesai</text>
+              </svg>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="border rounded p-3 bg-white small mb-3">
+              <strong class="text-primary d-block mb-2">Variabel yang Digunakan:</strong>
+              <ul class="ps-3 mb-0">
+                <li class="mb-1"><code>percobaan</code>: menghitung berapa kali salah PIN (batas 3x).</li>
+                <li class="mb-1"><code>pinBenar</code>: PIN asli di sistem (contoh: <code>1234</code>).</li>
+                <li class="mb-1"><code>pin</code>: PIN yang diketik pengguna.</li>
+                <li class="mb-1"><code>saldo</code>: total uang di rekening (<code>500000</code>).</li>
+                <li class="mb-1"><code>jumlahTarik</code>: nominal yang ingin diambil.</li>
+                <li><code>sisaSaldo</code>: hasil pengurangan saldo setelah penarikan.</li>
+              </ul>
+            </div>
+            <div class="alert alert-info border-0 small mb-0">
+              <i class="bi bi-lightbulb-fill me-1"></i>
+              <strong>Poin Penting untuk Dijelaskan:</strong> Pada flowchart ini ada <strong>3 konsep sekaligus</strong>: <em>Preparation</em> (nilai awal), <em>Looping</em> (ulangi input PIN jika salah &lt; 3x), dan <em>Nested Decision</em> (cek saldo setelah PIN benar).
+            </div>
+          </div>
+        </div>
+      </div>
+    `
+  },
+  {
+    html: `
+      <div class="py-2">
+        <h5 class="fw-bold text-primary mb-2">
+          <i class="bi bi-5-square-fill me-2"></i>Contoh 5 (Kompleks): Membuat Kopi pada Mesin Kopi
+        </h5>
+        <p class="small text-muted mb-2">
+          Melibatkan <strong>banyak variabel</strong> (<code>jenisKopi</code>, <code>harga</code>, <code>uangMasuk</code>, <code>kembalian</code>, <code>levelGula</code>, <code>stokAir</code>, <code>suhuAir</code>), pengecekan pembayaran, dan pemanasan air otomatis.
+        </p>
+        <div class="row g-3 align-items-start">
+          <div class="col-md-7 text-center">
+            <div class="p-2 bg-light rounded border overflow-auto">
+              <svg width="430" height="560" viewBox="0 0 430 560">
+                <defs>
+                  <marker id="arrKopi" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+                    <path d="M 0 0 L 10 5 L 0 10 z" fill="#334155"/>
+                  </marker>
+                </defs>
+                <!-- Mulai -->
+                <rect x="130" y="6" width="110" height="30" rx="15" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+                <text x="185" y="25" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e">Mulai</text>
+                <line x1="185" y1="36" x2="185" y2="52" stroke="#334155" stroke-width="1.8" marker-end="url(#arrKopi)"/>
+
+                <!-- Preparation -->
+                <polygon points="82,54 288,54 302,76 288,98 82,98 68,76" fill="#cffafe" stroke="#0891b2" stroke-width="2"/>
+                <text x="185" y="73" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#155e75">stokAir = 1000ml, suhuAir = 25°C</text>
+                <text x="185" y="88" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#155e75">harga = 15000</text>
+                <line x1="185" y1="98" x2="185" y2="114" stroke="#334155" stroke-width="1.8" marker-end="url(#arrKopi)"/>
+
+                <!-- Input Pilihan & Gula -->
+                <polygon points="94,116 286,116 272,148 80,148" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                <text x="185" y="136" text-anchor="middle" font-size="10" font-weight="bold" fill="#92400e">Input jenisKopi, levelGula</text>
+                <line x1="185" y1="148" x2="185" y2="164" stroke="#334155" stroke-width="1.8" marker-end="url(#arrKopi)"/>
+
+                <!-- Input uangMasuk -->
+                <polygon points="104,166 276,166 262,198 90,198" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                <text x="185" y="186" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#92400e">Input uangMasuk</text>
+                <line x1="185" y1="198" x2="185" y2="214" stroke="#334155" stroke-width="1.8" marker-end="url(#arrKopi)"/>
+
+                <!-- Decision Cek Uang -->
+                <polygon points="185,216 268,246 185,276 102,246" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+                <text x="185" y="250" text-anchor="middle" font-size="10" font-weight="bold" fill="#9d174d">uangMasuk &gt;= harga?</text>
+
+                <!-- Tidak -> Uang Kurang -->
+                <polyline points="268,246 318,246" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrKopi)"/>
+                <text x="278" y="239" font-size="9.5" font-weight="bold" fill="#dc2626">Tidak</text>
+                <polygon points="326,228 424,228 414,264 316,264" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                <text x="370" y="244" text-anchor="middle" font-size="9" font-weight="bold" fill="#92400e">Output "Uang</text>
+                <text x="370" y="256" text-anchor="middle" font-size="9" font-weight="bold" fill="#92400e">Kurang!" + Kembali</text>
+                <polyline points="370,264 370,536 242,536" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrKopi)"/>
+
+                <!-- Ya -> Hitung Kembalian -->
+                <line x1="185" y1="276" x2="185" y2="294" stroke="#334155" stroke-width="1.8" marker-end="url(#arrKopi)"/>
+                <text x="192" y="289" font-size="9.5" font-weight="bold" fill="#059669">Ya</text>
+                <rect x="98" y="296" width="174" height="32" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+                <text x="185" y="316" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e40af">kembalian = uangMasuk - harga</text>
+                <line x1="185" y1="328" x2="185" y2="344" stroke="#334155" stroke-width="1.8" marker-end="url(#arrKopi)"/>
+
+                <!-- Decision Cek Suhu Air (Looping Panaskan) -->
+                <polygon points="185,346 266,376 185,406 104,376" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+                <text x="185" y="380" text-anchor="middle" font-size="10" font-weight="bold" fill="#9d174d">suhuAir &lt; 90°C ?</text>
+
+                <!-- Ya -> Panaskan Air (Loop) -->
+                <polyline points="104,376 58,376" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrKopi)"/>
+                <text x="78" y="369" font-size="9.5" font-weight="bold" fill="#059669">Ya</text>
+                <rect x="8" y="358" width="90" height="36" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+                <text x="53" y="373" text-anchor="middle" font-size="8.8" font-weight="bold" fill="#1e40af">Panaskan air</text>
+                <text x="53" y="385" text-anchor="middle" font-size="8.8" font-weight="bold" fill="#1e40af">suhuAir += 10</text>
+                <polyline points="53,358 53,338 148,338 148,346" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrKopi)"/>
+
+                <!-- Tidak (Sudah Panas) -> Seduh Kopi -->
+                <line x1="185" y1="406" x2="185" y2="424" stroke="#334155" stroke-width="1.8" marker-end="url(#arrKopi)"/>
+                <text x="192" y="419" font-size="9.5" font-weight="bold" fill="#dc2626">Tidak</text>
+                <rect x="92" y="426" width="186" height="36" rx="3" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+                <text x="185" y="441" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1e40af">Seduh jenisKopi + levelGula</text>
+                <text x="185" y="454" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#1e40af">stokAir = stokAir - 200ml</text>
+                <line x1="185" y1="462" x2="185" y2="478" stroke="#334155" stroke-width="1.8" marker-end="url(#arrKopi)"/>
+
+                <!-- Output Kopi & Kembalian -->
+                <polygon points="94,480 286,480 272,510 80,510" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+                <text x="185" y="493" text-anchor="middle" font-size="9" font-weight="bold" fill="#92400e">Output Gelas Kopi</text>
+                <text x="185" y="505" text-anchor="middle" font-size="9" font-weight="bold" fill="#92400e">&amp; kembalian</text>
+                <line x1="185" y1="510" x2="185" y2="522" stroke="#334155" stroke-width="1.8" marker-end="url(#arrKopi)"/>
+
+                <!-- Selesai -->
+                <rect x="130" y="524" width="110" height="28" rx="14" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+                <text x="185" y="542" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f766e">Selesai</text>
+              </svg>
+            </div>
+          </div>
+          <div class="col-md-5">
+            <div class="border rounded p-3 bg-white small mb-3">
+              <strong class="text-primary d-block mb-2">Variabel yang Digunakan:</strong>
+              <ul class="ps-3 mb-0">
+                <li class="mb-1"><code>stokAir</code>: sisa air di tangki mesin (awal <code>1000ml</code>).</li>
+                <li class="mb-1"><code>suhuAir</code>: suhu air saat ini (awal <code>25°C</code>, target <code>90°C</code>).</li>
+                <li class="mb-1"><code>harga</code>: harga kopi (<code>15000</code>).</li>
+                <li class="mb-1"><code>jenisKopi</code> &amp; <code>levelGula</code>: pilihan dari pengguna.</li>
+                <li class="mb-1"><code>uangMasuk</code>: uang yang dibayarkan.</li>
+                <li><code>kembalian</code>: selisih <code>uangMasuk - harga</code>.</li>
+              </ul>
+            </div>
+            <div class="alert alert-success border-0 small mb-0">
+              <i class="bi bi-compass-fill me-1"></i>
+              <strong>Cocok untuk Diskusi Kelas:</strong> Ajak mahasiswa memikirkan pengembangan lanjutannya, misalnya: <em>"Bagaimana jika kita tambahkan pengecekan apakah <code>stokAir &gt;= 200ml</code> sebelum mesin mulai menyeduh?"</em>
+            </div>
+          </div>
+        </div>
+      </div>
+    `
   }
 ];
