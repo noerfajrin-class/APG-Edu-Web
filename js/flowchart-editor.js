@@ -9,16 +9,18 @@ const GRID_SIZE = 10;
 const LEGACY_STORAGE_KEYS = ["apg_edu_flowchart_draft_v1", "apg_edu_flowchart_student_v1"];
 
 const SHAPE_DEFAULTS = {
-  terminator: { w: 160, h: 58, text: "Mulai", fill: "#ccfbf1", stroke: "#0d9488" },
-  process:    { w: 180, h: 64, text: "Proses", fill: "#dbeafe", stroke: "#2563eb" },
-  io:         { w: 190, h: 64, text: "Input / Output", fill: "#fef3c7", stroke: "#d97706" },
-  decision:   { w: 180, h: 100, text: "Kondisi?", fill: "#fce7f3", stroke: "#db2777" },
-  subroutine: { w: 180, h: 64, text: "Subproses", fill: "#e0e7ff", stroke: "#4f46e5" },
-  connector:  { w: 56, h: 56, text: "A", fill: "#f1f5f9", stroke: "#475569" }
+  terminator:  { w: 160, h: 58, text: "Mulai", fill: "#ccfbf1", stroke: "#0d9488" },
+  preparation: { w: 190, h: 64, text: "Inisialisasi\nint a, b;", fill: "#cffafe", stroke: "#0891b2" },
+  process:     { w: 180, h: 64, text: "Proses", fill: "#dbeafe", stroke: "#2563eb" },
+  io:          { w: 190, h: 64, text: "Input / Output", fill: "#fef3c7", stroke: "#d97706" },
+  decision:    { w: 180, h: 100, text: "Kondisi?", fill: "#fce7f3", stroke: "#db2777" },
+  subroutine:  { w: 180, h: 64, text: "Subproses", fill: "#e0e7ff", stroke: "#4f46e5" },
+  connector:   { w: 56, h: 56, text: "A", fill: "#f1f5f9", stroke: "#475569" }
 };
 
 const COLOR_PRESETS = [
   { name: "Tosca",  fill: "#ccfbf1", stroke: "#0d9488" },
+  { name: "Cyan",   fill: "#cffafe", stroke: "#0891b2" },
   { name: "Biru",   fill: "#dbeafe", stroke: "#2563eb" },
   { name: "Kuning", fill: "#fef3c7", stroke: "#d97706" },
   { name: "Merah Muda", fill: "#fce7f3", stroke: "#db2777" },
@@ -68,8 +70,8 @@ const TEMPLATES = {
   },
   perulangan: {
     nodes: [
-      { id: "n1", type: "terminator", x: 520, y: 50,  w: 160, h: 56, text: "Mulai", fill: "#ccfbf1", stroke: "#0d9488" },
-      { id: "n2", type: "process",    x: 510, y: 150, w: 180, h: 60, text: "i = 1", fill: "#dbeafe", stroke: "#2563eb" },
+      { id: "n1", type: "terminator",  x: 520, y: 50,  w: 160, h: 56, text: "Mulai", fill: "#ccfbf1", stroke: "#0d9488" },
+      { id: "n2", type: "preparation", x: 505, y: 150, w: 190, h: 60, text: "int i = 1;", fill: "#cffafe", stroke: "#0891b2" },
       { id: "n3", type: "decision",   x: 510, y: 260, w: 180, h: 100, text: "i <= 5 ?", fill: "#fce7f3", stroke: "#db2777" },
       { id: "n4", type: "io",         x: 510, y: 420, w: 180, h: 60, text: "Cetak i", fill: "#fef3c7", stroke: "#d97706" },
       { id: "n5", type: "process",    x: 510, y: 530, w: 180, h: 60, text: "i = i + 1", fill: "#dbeafe", stroke: "#2563eb" },
@@ -292,6 +294,13 @@ function createShapeSvgElement(node, isExport = false) {
       rx: Math.min(node.h / 2, 32), ry: Math.min(node.h / 2, 32),
       fill, stroke, "stroke-width": strokeWidth, class: cls
     }));
+  } else if (node.type === "preparation") {
+    const cut = Math.min(26, node.w * 0.16);
+    const cy = node.y + node.h / 2;
+    const pts = `${node.x + cut},${node.y} ${node.x + node.w - cut},${node.y} ${node.x + node.w},${cy} ${node.x + node.w - cut},${node.y + node.h} ${node.x + cut},${node.y + node.h} ${node.x},${cy}`;
+    group.appendChild(createSvgEl("polygon", {
+      points: pts, fill, stroke, "stroke-width": strokeWidth, class: cls
+    }));
   } else if (node.type === "process") {
     group.appendChild(createSvgEl("rect", {
       x: node.x, y: node.y, width: node.w, height: node.h,
@@ -337,7 +346,8 @@ function createShapeSvgElement(node, isExport = false) {
   // Teks SVG murni (tanpa foreignObject supaya export PDF selalu tajam & bebas CORS)
   const fontSize = node.type === "connector" ? 15 : 13;
   const maxTextW = node.type === "decision" ? node.w * 0.66
-    : (node.type === "io" ? node.w * 0.78 : node.w);
+    : (node.type === "preparation" ? node.w * 0.72
+      : (node.type === "io" ? node.w * 0.78 : node.w));
   const lines = wrapTextLines(node.text, maxTextW, fontSize);
   const lineH = fontSize * 1.3;
   const startY = node.y + node.h / 2 - ((lines.length - 1) * lineH) / 2;
