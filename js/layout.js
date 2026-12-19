@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Halaman Belajar - Layout Dinamis (Header & Footer Fixed, Sidebar & Dashboard)
+   Halaman Belajar - Layout Dinamis (Header & Footer Fixed, Sidebar Auto-Close)
    ========================================================================== */
 
 const kurikulum = [
@@ -131,6 +131,8 @@ document.addEventListener("DOMContentLoaded", function () {
   const currentFile = window.location.pathname.split("/").pop() || "index.html";
 
   function buatMenuHTML(suffixId) {
+    const parentId = `accordion-${suffixId}`;
+
     let accordionItems = kurikulum.map((bab, idx) => {
       const isBabAktif = bab.sub.some(s => s.file === currentFile) || (!isSubPage && idx === 0);
       const collapseId = `collapse-${bab.id}-${suffixId}`;
@@ -147,7 +149,7 @@ document.addEventListener("DOMContentLoaded", function () {
               ${bab.judul}
             </button>
           </h2>
-          <div id="${collapseId}" class="accordion-collapse collapse ${isBabAktif ? "show" : ""}">
+          <div id="${collapseId}" class="accordion-collapse collapse ${isBabAktif ? "show" : ""}" data-bs-parent="#${parentId}">
             <div class="accordion-body">
               ${subLinks}
             </div>
@@ -162,13 +164,13 @@ document.addEventListener("DOMContentLoaded", function () {
           <i class="bi bi-grid-1x2-fill me-2"></i> Materi
         </a>
       </div>
-      <div class="accordion accordion-flush sidebar-accordion">
+      <div class="accordion accordion-flush sidebar-accordion" id="${parentId}">
         ${accordionItems}
       </div>
     `;
   }
 
-  // 1. Suntikkan Navbar Fixed-Top (dengan Live Code Compiler di samping Noer Fajrin) & Offcanvas Drawer
+  // 1. Suntikkan Navbar Fixed-Top & Offcanvas Drawer
   const navbarEl = document.getElementById("app-navbar");
   if (navbarEl) {
     const isCompilerActive = currentFile === "compiler.html";
