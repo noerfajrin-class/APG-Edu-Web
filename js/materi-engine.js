@@ -223,16 +223,23 @@ function renderPanelEkstra(tipeList, config, subMeta) {
         <div class="card-header bg-white py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
           <div>
             <span class="fw-bold"><i class="bi bi-terminal-fill text-success me-2"></i>${judulComp}</span>
-            <div class="small text-muted">Tulis kode program lalu tekan <strong>RUN</strong> di dalam editor.</div>
+            <div class="small text-muted">Kode panjang otomatis bisa di-scroll di dalam editor. Tekan <strong>RUN</strong> untuk menjalankan.</div>
           </div>
-          <div class="btn-group">
-            <button id="btnCompilerC" type="button" class="btn ${bahasaDefault === "python" ? "btn-outline-primary" : "btn-primary active"} btn-sm" onclick="setCompilerPanelLang('c')">Bahasa C</button>
-            <button id="btnCompilerPy" type="button" class="btn ${bahasaDefault === "python" ? "btn-primary active" : "btn-outline-primary"} btn-sm" onclick="setCompilerPanelLang('python')">Python</button>
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <div class="btn-group">
+              <button id="btnCompilerC" type="button" class="btn ${bahasaDefault === "python" ? "btn-outline-primary" : "btn-primary active"} btn-sm" onclick="setCompilerPanelLang('c')">Bahasa C</button>
+              <button id="btnCompilerPy" type="button" class="btn ${bahasaDefault === "python" ? "btn-primary active" : "btn-outline-primary"} btn-sm" onclick="setCompilerPanelLang('python')">Python</button>
+            </div>
+            <button id="btnResizePanelCompiler" type="button" class="btn btn-outline-secondary btn-sm" onclick="toggleTinggiCompilerPanel()" title="Perpanjang atau kembalikan tinggi editor">
+              <i class="bi bi-arrows-expand me-1"></i>Perpanjang
+            </button>
           </div>
         </div>
         <div class="card-body p-3">
           ${instruksi ? `<div class="alert alert-primary py-2 small mb-3">${instruksi}</div>` : ""}
-          <iframe id="materiCompilerFrame" data-lang="${bahasaDefault}" width="100%" height="${tinggi}" frameborder="0" style="border-radius: 8px; background: #1e1e1e;"></iframe>
+          <div id="materiCompilerWrapper" class="compiler-wrapper compiler-wrapper-panel" data-default-height="${tinggi}" style="height: ${tinggi};">
+            <iframe id="materiCompilerFrame" data-lang="${bahasaDefault}" scrolling="yes"></iframe>
+          </div>
         </div>
       </div>
     `);
@@ -296,6 +303,17 @@ async function toggleSimulasi3D() {
     btn.innerHTML = `<i class="bi ${ikonAnim} me-1"></i> Tampilkan Simulasi ${labelMode}`;
     btn.className = "btn btn-primary px-4 shadow-sm";
   }
+}
+
+function toggleTinggiCompilerPanel() {
+  const wrap = document.getElementById("materiCompilerWrapper");
+  const btn = document.getElementById("btnResizePanelCompiler");
+  if (!wrap || !btn) return;
+  const isTall = wrap.classList.toggle("compiler-tall");
+  wrap.style.height = isTall ? "" : (wrap.getAttribute("data-default-height") || "");
+  btn.innerHTML = isTall
+    ? `<i class="bi bi-arrows-collapse me-1"></i>Normal`
+    : `<i class="bi bi-arrows-expand me-1"></i>Perpanjang`;
 }
 
 function toggleCompilerPanel() {
