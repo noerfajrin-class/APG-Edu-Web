@@ -221,8 +221,8 @@ function labelTexture21(lines, color = "#102a32") {
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   lines.forEach((line, i) => {
-    ctx.font = i === 0 ? "bold 38px Arial" : "bold 46px Arial";
-    ctx.fillText(line, canvas.width / 2, 54 + i * 70);
+    ctx.font = i === 0 ? "bold 50px Arial" : "bold 62px Arial";
+    ctx.fillText(line, canvas.width / 2, 48 + i * 88);
   });
   return new THREE.CanvasTexture(canvas);
 }
@@ -231,7 +231,7 @@ function sprite21(lines, y, color = "#ffffff") {
   const material = new THREE.SpriteMaterial({ map: labelTexture21(lines, color), transparent: true });
   const label = new THREE.Sprite(material);
   label.position.set(0, y, 0.62);
-  label.scale.set(1.75, 0.82, 1);
+  label.scale.set(2, 1, 1);
   return label;
 }
 
@@ -282,7 +282,7 @@ function initSimulasi21() {
   scene21 = new THREE.Scene();
   scene21.background = new THREE.Color(0x000000);
   camera21 = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
-  camera21.position.set(0, 3.5, 16.2);
+  camera21.position.set(0, 2.8, 11.5);
   camera21.lookAt(0, 0, 0);
   renderer21 = new THREE.WebGLRenderer({ antialias: true, alpha: false });
   renderer21.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
