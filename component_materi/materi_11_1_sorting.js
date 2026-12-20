@@ -11,9 +11,9 @@ const materiConfig = {
     judul: "Simulasi 3D: Visualisasi Bubble Sort & Selection Sort",
     infoAwal: "Data awal acak: [ 64, 25, 12, 48, 30, 18 ]. Pilih algoritma sorting di bawah untuk melihat animasi pertukaran balok 3D!",
     kontrol: [
-      { label: "Bubble Sort", icon: "bi-arrow-left-right", variant: "btn-primary", onClick: "mulaiBubbleSort3D()" },
-      { label: "Selection Sort", icon: "bi-check2-square", variant: "btn-outline-primary", onClick: "mulaiSelectionSort3D()" },
-      { label: "Acak / Reset", icon: "bi-shuffle", variant: "btn-secondary", onClick: "resetSort11_1()" }
+      { label: "Putar Otomatis", icon: "bi-play-fill", variant: "btn-primary", onClick: "mulaiBubbleSort3D()" },
+      { label: "Langkah Demi Langkah", icon: "bi-skip-forward-fill", variant: "btn-outline-primary", onClick: "mulaiSelectionSort3D()" },
+      { label: "Reset", icon: "bi-arrow-counterclockwise", variant: "btn-secondary", onClick: "resetSort11_1()" }
     ],
     init: initSimulasi11_1
   }
