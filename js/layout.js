@@ -24,7 +24,7 @@ const kurikulum = [
     ikon: "bi-box-seam-fill",
     sub: [
       { nama: "2.1 Variabel & Konstanta", id: "materi_2_1_variabel_konstanta", tipe: "animasi", modeAnimasi: "3d" },
-      { nama: "2.2 Tipe Data Dasar C", id: "materi_2_2_tipe_data" },
+      { nama: "2.2 Tipe Data Dasar C", id: "materi_2_2_tipe_data", tipe: "compiler" },
       { nama: "2.3 Operator Aritmatika & Logika", id: "materi_2_3_operator" }
     ]
   },
