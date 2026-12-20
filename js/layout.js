@@ -13,8 +13,8 @@ const kurikulum = [
       { nama: "1.2 Ciri & Fungsi Algoritma", id: "materi_1_2_ciri_dan_fungsi_algoritma" },
       { nama: "1.3 Pseudocode & Struktur Alur", id: "materi_1_3_pseudocode_dan_alur" },
       { nama: "1.4 Flowchart (Diagram Alir)", id: "materi_1_4_flowchart" },
-      { nama: "1.5 Struktur Dasar Program C", id: "materi_1_5_struktur_dasar_c" },
-      { nama: "1.6 Tugas Bab 1", id: "materi_1_6_tugas_bab1" }
+      { nama: "1.5 Struktur Dasar Program C", id: "materi_1_5_struktur_dasar_c", tipe: "compiler" },
+      { nama: "1.6 Tugas Bab 1", id: "materi_1_6_tugas_bab1", tipe: "compiler" }
     ]
   },
   {
@@ -25,7 +25,7 @@ const kurikulum = [
     sub: [
       { nama: "2.1 Variabel & Konstanta", id: "materi_2_1_variabel_konstanta", tipe: "animasi", modeAnimasi: "3d" },
       { nama: "2.2 Tipe Data Dasar C", id: "materi_2_2_tipe_data", tipe: "compiler" },
-      { nama: "2.3 Operator Aritmatika & Logika", id: "materi_2_3_operator" }
+      { nama: "2.3 Operator Aritmatika & Logika", id: "materi_2_3_operator", tipe: "compiler" }
     ]
   },
   {
@@ -34,7 +34,7 @@ const kurikulum = [
     deskripsi: "Interaksi pengguna dengan program melalui fungsi standar printf() dan scanf().",
     ikon: "bi-arrow-left-right",
     sub: [
-      { nama: "3.1 Fungsi printf() & scanf()", id: "materi_3_1_input_output" }
+      { nama: "3.1 Fungsi printf() & scanf()", id: "materi_3_1_input_output", tipe: "compiler" }
     ]
   },
   {
@@ -43,8 +43,8 @@ const kurikulum = [
     deskripsi: "Pengambilan keputusan logis menggunakan struktur kondisi if-else dan switch-case.",
     ikon: "bi-signpost-split-fill",
     sub: [
-      { nama: "4.1 Struktur if - else", id: "materi_4_1_if_else" },
-      { nama: "4.2 Struktur switch - case", id: "materi_4_2_switch_case" }
+      { nama: "4.1 Struktur if - else", id: "materi_4_1_if_else", tipe: "compiler" },
+      { nama: "4.2 Struktur switch - case", id: "materi_4_2_switch_case", tipe: "compiler" }
     ]
   },
   {
@@ -53,8 +53,8 @@ const kurikulum = [
     deskripsi: "Eksekusi instruksi berulang secara efisien dengan for, while, dan do-while.",
     ikon: "bi-arrow-repeat",
     sub: [
-      { nama: "5.1 Perulangan for", id: "materi_5_1_loop_for" },
-      { nama: "5.2 Perulangan while & do-while", id: "materi_5_2_loop_while" }
+      { nama: "5.1 Perulangan for", id: "materi_5_1_loop_for", tipe: "compiler" },
+      { nama: "5.2 Perulangan while & do-while", id: "materi_5_2_loop_while", tipe: "compiler" }
     ]
   },
   {
@@ -63,8 +63,8 @@ const kurikulum = [
     deskripsi: "Struktur penyimpanan kumpulan data bertipe sama dalam indeks 1 dimensi dan matriks 2 dimensi.",
     ikon: "bi-grid-3x3-gap-fill",
     sub: [
-      { nama: "6.1 Array 1 Dimensi", id: "materi_6_1_array_1d" },
-      { nama: "6.2 Array 2 Dimensi (Matriks)", id: "materi_6_2_array_2d" }
+      { nama: "6.1 Array 1 Dimensi", id: "materi_6_1_array_1d", tipe: "compiler" },
+      { nama: "6.2 Array 2 Dimensi (Matriks)", id: "materi_6_2_array_2d", tipe: "compiler" }
     ]
   },
   {
@@ -73,7 +73,7 @@ const kurikulum = [
     deskripsi: "Pemrograman modular dengan membagi program menjadi fungsi dan pengiriman parameter.",
     ikon: "bi-puzzle-fill",
     sub: [
-      { nama: "7.1 Fungsi & Parameter", id: "materi_7_1_fungsi" }
+      { nama: "7.1 Fungsi & Parameter", id: "materi_7_1_fungsi", tipe: "compiler" }
     ]
   },
   {
@@ -82,7 +82,7 @@ const kurikulum = [
     deskripsi: "Pengolahan rangkaian karakter (char array) dan fungsi manipulasi teks standar.",
     ikon: "bi-fonts",
     sub: [
-      { nama: "8.1 Manipulasi String", id: "materi_8_1_string" }
+      { nama: "8.1 Manipulasi String", id: "materi_8_1_string", tipe: "compiler" }
     ]
   },
   {
@@ -91,7 +91,7 @@ const kurikulum = [
     deskripsi: "Visualisasi alamat memori RAM dan penggunaan variabel penunjuk (pointer).",
     ikon: "bi-cursor-fill",
     sub: [
-      { nama: "9.1 Konsep Dasar Pointer", id: "materi_9_1_pointer" }
+      { nama: "9.1 Konsep Dasar Pointer", id: "materi_9_1_pointer", tipe: "animasi", modeAnimasi: "3d" }
     ]
   },
   {
@@ -100,7 +100,7 @@ const kurikulum = [
     deskripsi: "Mengelompokkan berbagai tipe data yang berbeda ke dalam satu tipe data bentukan.",
     ikon: "bi-card-list",
     sub: [
-      { nama: "10.1 Tipe Data Bentukan Struct", id: "materi_10_1_struct" }
+      { nama: "10.1 Tipe Data Bentukan Struct", id: "materi_10_1_struct", tipe: "compiler" }
     ]
   },
   {
@@ -110,7 +110,7 @@ const kurikulum = [
     ikon: "bi-sort-numeric-down",
     sub: [
       { nama: "11.1 Bubble Sort & Selection Sort", id: "materi_11_1_sorting" },
-      { nama: "11.2 Sequential & Binary Search", id: "materi_11_2_searching" }
+      { nama: "11.2 Sequential & Binary Search", id: "materi_11_2_searching", tipe: "compiler" }
     ]
   },
   {
@@ -119,8 +119,8 @@ const kurikulum = [
     deskripsi: "Simulasi struktur data tumpukan (LIFO) dan antrean (FIFO) secara visual.",
     ikon: "bi-layers-fill",
     sub: [
-      { nama: "12.1 Struktur Data Stack (LIFO)", id: "materi_12_1_stack" },
-      { nama: "12.2 Struktur Data Queue (FIFO)", id: "materi_12_2_queue" }
+      { nama: "12.1 Struktur Data Stack (LIFO)", id: "materi_12_1_stack", tipe: "animasi", modeAnimasi: "3d" },
+      { nama: "12.2 Struktur Data Queue (FIFO)", id: "materi_12_2_queue", tipe: "animasi", modeAnimasi: "3d" }
     ]
   }
 ];

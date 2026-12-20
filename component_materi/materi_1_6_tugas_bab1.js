@@ -4,7 +4,12 @@
    ========================================================================== */
 
 const materiConfig = {
-  tipe: "fulltext"
+  tipe: "compiler",
+  compiler: {
+    judul: "Praktik: Tugas Algoritma Bab 1 dalam C",
+    bahasaDefault: "c",
+    instruksi: "Pilih salah satu latihan di materi. Susun program C di editor, jalankan, lalu bandingkan output dengan hasil yang diharapkan."
+  }
 };
 
 const daftarSlide = [

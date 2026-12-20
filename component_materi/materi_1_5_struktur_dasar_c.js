@@ -4,7 +4,12 @@
    ========================================================================== */
 
 const materiConfig = {
-  tipe: "fulltext"
+  tipe: "compiler",
+  compiler: {
+    judul: "Praktik: Struktur Program C",
+    bahasaDefault: "c",
+    instruksi: "Coba tulis contoh program C dari materi, lalu tekan RUN untuk melihat hasil compile dan outputnya."
+  }
 };
 
 const daftarSlide = [
