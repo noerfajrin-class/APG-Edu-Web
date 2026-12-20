@@ -23,7 +23,7 @@ const kurikulum = [
     deskripsi: "Penyimpanan memori variabel, konstanta, tipe data dasar C, dan operasi aritmatika/logika.",
     ikon: "bi-box-seam-fill",
     sub: [
-      { nama: "2.1 Variabel & Konstanta", id: "materi_2_1_variabel_konstanta" },
+      { nama: "2.1 Variabel & Konstanta", id: "materi_2_1_variabel_konstanta", tipe: "animasi", modeAnimasi: "3d" },
       { nama: "2.2 Tipe Data Dasar C", id: "materi_2_2_tipe_data" },
       { nama: "2.3 Operator Aritmatika & Logika", id: "materi_2_3_operator" }
     ]
