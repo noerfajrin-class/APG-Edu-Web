@@ -10,12 +10,12 @@ const daftarSlide = [
 let scene9, camera9, renderer9, host9, arrow9, ready9 = false, target9 = 0;
 function label9(text) {
  const c=document.createElement("canvas"); c.width=512; c.height=128;
- const x=c.getContext("2d"); x.fillStyle="#102a32"; x.font="bold 48px Arial"; x.textAlign="center"; x.textBaseline="middle"; x.fillText(text,256,64);
+ const x=c.getContext("2d"); x.fillStyle="#ffffff"; x.font="bold 48px Arial"; x.textAlign="center"; x.textBaseline="middle"; x.fillText(text,256,64);
  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true})); s.scale.set(3,.75,1); return s;
 }
 function initPointer3D() {
  if(ready9)return; host9=document.getElementById("canvas-3d"); if(!host9||typeof THREE==="undefined")return;
- scene9=new THREE.Scene(); scene9.background=new THREE.Color(0x05080d);
+ scene9=new THREE.Scene(); scene9.background=new THREE.Color(0x000000);
  camera9=new THREE.PerspectiveCamera(42,1,.1,100); camera9.position.set(0,3,13); camera9.lookAt(0,0,0);
  renderer9=new THREE.WebGLRenderer({antialias:true}); host9.innerHTML=""; host9.appendChild(renderer9.domElement);
  scene9.add(new THREE.AmbientLight(0xffffff,0.8)); const light=new THREE.DirectionalLight(0xffffff,0.95); light.position.set(5,10,8); scene9.add(light);

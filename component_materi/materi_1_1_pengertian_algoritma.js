@@ -164,6 +164,7 @@ function initSimulasi1_1() {
   if (!container || typeof THREE === "undefined") return;
 
   scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x000000);
   camera = new THREE.PerspectiveCamera(45, 800 / 380, 0.1, 1000);
   renderer = new THREE.WebGLRenderer({ antialias: true });
   container.innerHTML = "";

@@ -217,7 +217,7 @@ function labelTexture21(lines, color = "#102a32") {
   canvas.height = 192;
   const ctx = canvas.getContext("2d");
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.fillStyle = color;
+  ctx.fillStyle = "#ffffff";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   lines.forEach((line, i) => {
@@ -280,7 +280,7 @@ function initSimulasi21() {
   container21 = document.getElementById("canvas-3d");
   if (!container21 || typeof THREE === "undefined") return;
   scene21 = new THREE.Scene();
-  scene21.background = new THREE.Color(0x05080d);
+  scene21.background = new THREE.Color(0x000000);
   camera21 = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
   camera21.position.set(0, 3.5, 16.2);
   camera21.lookAt(0, 0, 0);
