@@ -174,7 +174,7 @@ function initSimulasi1_1() {
   dirLight.position.set(5, 12, 8);
   scene.add(dirLight);
 
-  const gridHelper = new THREE.GridHelper(16, 16, 0x334155, 0x1e293b);
+  const gridHelper = new THREE.GridHelper(16, 16, 0x0d9488, 0x334155);
   gridHelper.position.y = -1.6;
   scene.add(gridHelper);
 

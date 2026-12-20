@@ -280,7 +280,7 @@ function initSimulasi21() {
   container21 = document.getElementById("canvas-3d");
   if (!container21 || typeof THREE === "undefined") return;
   scene21 = new THREE.Scene();
-  scene21.background = new THREE.Color(0xf5f3ee);
+  scene21.background = new THREE.Color(0x05080d);
   camera21 = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
   camera21.position.set(0, 3.5, 16.2);
   camera21.lookAt(0, 0, 0);
@@ -288,16 +288,12 @@ function initSimulasi21() {
   renderer21.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   container21.innerHTML = "";
   container21.appendChild(renderer21.domElement);
-  scene21.add(new THREE.HemisphereLight(0xffffff, 0x8b918f, 1.35));
-  const light = new THREE.DirectionalLight(0xffffff, 1.15);
-  light.position.set(-4, 8, 7);
+  scene21.add(new THREE.AmbientLight(0xffffff, 0.8));
+  const light = new THREE.DirectionalLight(0xffffff, 0.95);
+  light.position.set(5, 10, 8);
   scene21.add(light);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(15, 7), new THREE.MeshStandardMaterial({ color: 0xe8e5de, roughness: 0.95 }));
-  floor.rotation.x = -Math.PI / 2;
-  floor.position.y = -1.55;
-  scene21.add(floor);
-  const grid = new THREE.GridHelper(14, 14, 0xb5b9b4, 0xd5d7d2);
-  grid.position.y = -1.53;
+  const grid = new THREE.GridHelper(16, 16, 0x0d9488, 0x334155);
+  grid.position.y = -1.55;
   scene21.add(grid);
   memoryCells21 = [
     makeCell21(-5.35, "int umur", "18", 0x0d9488, false),

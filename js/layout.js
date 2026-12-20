@@ -122,6 +122,16 @@ const kurikulum = [
       { nama: "12.1 Struktur Data Stack (LIFO)", id: "materi_12_1_stack", tipe: "animasi", modeAnimasi: "3d" },
       { nama: "12.2 Struktur Data Queue (FIFO)", id: "materi_12_2_queue", tipe: "animasi", modeAnimasi: "3d" }
     ]
+  },
+  {
+    id: "bab13",
+    judul: "Bab 13: Linked List",
+    deskripsi: "Struktur data dinamis yang menghubungkan node menggunakan pointer.",
+    ikon: "bi-link-45deg",
+    sub: [
+      { nama: "13.1 Single Linked List", id: "materi_13_1_singly_linked_list", tipe: ["animasi", "compiler"], modeAnimasi: "3d" },
+      { nama: "13.2 Double Linked List", id: "materi_13_2_doubly_linked_list", tipe: ["animasi", "compiler"], modeAnimasi: "3d" }
+    ]
   }
 ];
 
