@@ -241,7 +241,7 @@ function makeCell21(x, title, value, color, constant) {
   const material = new THREE.MeshStandardMaterial({ color, roughness: 0.72, metalness: 0.01 });
   const box = new THREE.Mesh(geometry, material);
   group.add(box);
-  group.add(sprite21([title, value], 0.3));
+  group.add(sprite21([title, value], 1.75));
   const marker = new THREE.Mesh(
     new THREE.BoxGeometry(0.28, 0.28, 0.28),
     new THREE.MeshStandardMaterial({ color: constant ? 0x14b8a6 : 0x0d9488, roughness: 0.8 })
