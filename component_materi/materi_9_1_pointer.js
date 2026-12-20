@@ -17,9 +17,9 @@ function initPointer3D() {
  camera9=new THREE.PerspectiveCamera(42,1,.1,100); camera9.position.set(0,3,13); camera9.lookAt(0,0,0);
  renderer9=new THREE.WebGLRenderer({antialias:true}); host9.innerHTML=""; host9.appendChild(renderer9.domElement);
  scene9.add(new THREE.HemisphereLight(0xffffff,0x8b918f,1.5)); const light=new THREE.DirectionalLight(0xffffff,1.1); light.position.set(-3,8,6); scene9.add(light);
- [-3,3].forEach((x,i)=>{const g=new THREE.Group(); g.add(new THREE.Mesh(new THREE.BoxGeometry(2.7,2,1.2),new THREE.MeshStandardMaterial({color:i?0xa7c0de:0x9bcdb8,roughness:.7}))); const t=label9(i?"int b = 25":"int a = 10"); t.position.set(0,0,.7); g.add(t); g.position.set(x,0,0); scene9.add(g);});
- const p=new THREE.Mesh(new THREE.BoxGeometry(2.6,.9,1),new THREE.MeshStandardMaterial({color:0xd8c49a,roughness:.8})); p.position.set(0,-2.4,0); scene9.add(p); const pl=label9("int *p"); pl.position.set(0,-2.4,.6); scene9.add(pl);
- arrow9=new THREE.ArrowHelper(new THREE.Vector3(-1,0,0),new THREE.Vector3(0,-.8,0),2.8,0x668c82,.45,.25); scene9.add(arrow9);
+ [-3,3].forEach((x,i)=>{const g=new THREE.Group(); g.add(new THREE.Mesh(new THREE.BoxGeometry(2.7,2,1.2),new THREE.MeshStandardMaterial({color:i?0x5eead4:0x0d9488,roughness:.7}))); const t=label9(i?"int b = 25":"int a = 10"); t.position.set(0,0,.7); g.add(t); g.position.set(x,0,0); scene9.add(g);});
+ const p=new THREE.Mesh(new THREE.BoxGeometry(2.6,.9,1),new THREE.MeshStandardMaterial({color:0x0f766e,roughness:.8})); p.position.set(0,-2.4,0); scene9.add(p); const pl=label9("int *p"); pl.position.set(0,-2.4,.6); scene9.add(pl);
+ arrow9=new THREE.ArrowHelper(new THREE.Vector3(-1,0,0),new THREE.Vector3(0,-.8,0),2.8,0x14b8a6,.45,.25); scene9.add(arrow9);
  ready9=true; resizePointer9(); window.addEventListener("resize",resizePointer9); (function draw(){requestAnimationFrame(draw);renderer9.render(scene9,camera9);})();
 }
 function resizePointer9(){if(!ready9||!host9.clientWidth||!host9.clientHeight)return;camera9.aspect=host9.clientWidth/host9.clientHeight;camera9.updateProjectionMatrix();renderer9.setSize(host9.clientWidth,host9.clientHeight);}

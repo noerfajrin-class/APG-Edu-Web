@@ -140,9 +140,9 @@ let sedangSorting11_1 = false;
 const posX11_1 = [-4.2, -2.52, -0.84, 0.84, 2.52, 4.2];
 
 const WARNA_NORMAL = 0x0d9488;
-const WARNA_BANDING = 0xf59e0b;
-const WARNA_SWAP = 0xef4444;
-const WARNA_URUT = 0x10b981;
+const WARNA_BANDING = 0x5eead4;
+const WARNA_SWAP = 0x0f766e;
+const WARNA_URUT = 0x2dd4bf;
 
 function sesuaikanUkuran11_1() {
   if (!simulasiSiap11_1 || !container11_1 || !camera11_1 || !renderer11_1) return;

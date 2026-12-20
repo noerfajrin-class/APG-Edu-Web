@@ -8,7 +8,7 @@ const materiConfig = {
   animasi: {
     mode: "3d",
     judul: "Simulasi 3D: Variabel dan Konstanta di Memori",
-    infoAwal: "Warna hijau lembut menandai variabel yang nilainya dapat berubah. Biru lembut menandai konstanta yang nilainya tetap.",
+    infoAwal: "Warna tosca sedang menandai variabel yang dapat berubah. Tosca terang menandai konstanta yang nilainya tetap.",
     kontrol: [
       { label: "Putar Otomatis", icon: "bi-play-fill", variant: "btn-primary", onClick: "jalankanDemoMemori21()" },
       { label: "Langkah Demi Langkah", icon: "bi-skip-forward-fill", variant: "btn-outline-primary", onClick: "langkahDemoMemori21()" },
@@ -244,7 +244,7 @@ function makeCell21(x, title, value, color, constant) {
   group.add(sprite21([title, value], 0.3));
   const marker = new THREE.Mesh(
     new THREE.BoxGeometry(0.28, 0.28, 0.28),
-    new THREE.MeshStandardMaterial({ color: constant ? 0x8eb6dd : 0x8dc6ad, roughness: 0.8 })
+    new THREE.MeshStandardMaterial({ color: constant ? 0x14b8a6 : 0x0d9488, roughness: 0.8 })
   );
   marker.position.set(0, -1.42, 0.05);
   group.add(marker);
@@ -300,12 +300,12 @@ function initSimulasi21() {
   grid.position.y = -1.53;
   scene21.add(grid);
   memoryCells21 = [
-    makeCell21(-5.35, "int umur", "18", 0x9bcdb8, false),
-    makeCell21(-3.2, "float suhu", "27.5", 0x9bcdb8, false),
-    makeCell21(-1.05, "char kode", "'A'", 0x9bcdb8, false),
-    makeCell21(1.05, "long int", "125000", 0x9bcdb8, false),
-    makeCell21(3.2, "bool aktif", "true", 0x9bcdb8, false),
-    makeCell21(5.35, "const float PI", "3.14", 0xa7c0de, true)
+    makeCell21(-5.35, "int umur", "18", 0x0d9488, false),
+    makeCell21(-3.2, "float suhu", "27.5", 0x0d9488, false),
+    makeCell21(-1.05, "char kode", "'A'", 0x0d9488, false),
+    makeCell21(1.05, "long int", "125000", 0x0d9488, false),
+    makeCell21(3.2, "bool aktif", "true", 0x0d9488, false),
+    makeCell21(5.35, "const float PI", "3.14", 0x14b8a6, true)
   ];
   ready21 = true;
   resizeSimulasi21();
@@ -326,8 +326,8 @@ function resetDemoMemori21() {
   setValueLabel21(memoryCells21[3], "125000");
   setValueLabel21(memoryCells21[4], "true");
   setValueLabel21(memoryCells21[5], "3.14");
-  memoryCells21.forEach((cell) => cell.box.material.color.setHex(cell.constant ? 0xa7c0de : 0x9bcdb8));
-  setInfo21("Warna hijau lembut menandai variabel yang nilainya dapat berubah. Biru lembut menandai konstanta yang nilainya tetap.");
+  memoryCells21.forEach((cell) => cell.box.material.color.setHex(cell.constant ? 0x14b8a6 : 0x0d9488));
+  setInfo21("Warna tosca sedang menandai variabel yang dapat berubah. Tosca terang menandai konstanta yang nilainya tetap.");
 }
 
 async function langkahDemoMemori21() {
@@ -338,19 +338,19 @@ async function langkahDemoMemori21() {
   const aktif = memoryCells21[4];
   const batas = memoryCells21[5];
   if (step21 === 0) {
-    umur.box.material.color.setHex(0xd8b978);
+    umur.box.material.color.setHex(0x5eead4);
     setValueLabel21(umur, "19");
     setInfo21("<strong>Langkah 1:</strong> <code>umur = 19;</code> berhasil. Variabel boleh menerima nilai baru dengan tipe yang sesuai.");
   } else if (step21 === 1) {
-    suhu.box.material.color.setHex(0xd8b978);
+    suhu.box.material.color.setHex(0x5eead4);
     setValueLabel21(suhu, "28.0");
     setInfo21("<strong>Langkah 2:</strong> <code>suhu = 28.0f;</code> memperbarui nilai variabel <code>float</code>.");
   } else if (step21 === 2) {
-    aktif.box.material.color.setHex(0xd8b978);
+    aktif.box.material.color.setHex(0x5eead4);
     setValueLabel21(aktif, "false");
     setInfo21("<strong>Langkah 3:</strong> <code>aktif = false;</code> mengubah variabel boolean. Nilai boolean hanya menunjukkan kondisi benar atau salah.");
   } else if (step21 === 3) {
-    batas.box.material.color.setHex(0xc698a5);
+    batas.box.material.color.setHex(0x0f766e);
     setInfo21("<strong>Langkah 4:</strong> Percobaan <code>PI = 3.5f;</code> ditolak oleh compiler karena <code>PI</code> dideklarasikan <code>const</code>. Nilainya tetap <strong>3.14</strong>.");
   } else {
     step21 = -1;
@@ -360,10 +360,10 @@ async function langkahDemoMemori21() {
   }
   step21++;
   await new Promise((resolve) => setTimeout(resolve, 450));
-  umur.box.material.color.setHex(0x9bcdb8);
-  suhu.box.material.color.setHex(0x9bcdb8);
-  aktif.box.material.color.setHex(0x9bcdb8);
-  batas.box.material.color.setHex(0xa7c0de);
+  umur.box.material.color.setHex(0x0d9488);
+  suhu.box.material.color.setHex(0x0d9488);
+  aktif.box.material.color.setHex(0x0d9488);
+  batas.box.material.color.setHex(0x14b8a6);
   running21 = false;
 }
 

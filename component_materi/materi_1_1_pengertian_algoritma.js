@@ -8,7 +8,7 @@ const materiConfig = {
   animasi: {
     mode: "3d",
     judul: "Simulasi 3D: Gelas A, Gelas B, dan Gelas C (Sementara)",
-    infoAwal: "Kondisi Awal: Gelas A berisi Air Biru, Gelas B berisi Air Oranye, dan Gelas C Kosong.",
+    infoAwal: "Kondisi Awal: Gelas A berisi Air Tosca Muda, Gelas B berisi Air Tosca Tua, dan Gelas C Kosong.",
     kontrol: [
       { label: "Putar Otomatis", icon: "bi-play-fill", variant: "btn-primary", onClick: "jalankanSimulasiOtomatis()" },
       { label: "Langkah Demi Langkah", icon: "bi-skip-forward-fill", variant: "btn-outline-primary", onClick: "jalankanSatuLangkah()" },
@@ -71,7 +71,7 @@ const daftarSlide = [
     html: `
       <div class="alert alert-light border mb-0">
         <h6 class="fw-bold text-primary"><i class="bi bi-cup-straw me-1"></i>Studi Kasus Logika: Memindahkan & Menukar Isi Gelas A dan Gelas B</h6>
-        <p class="small mb-2">Diketahui <strong>Gelas A</strong> berisi air biru dan <strong>Gelas B</strong> berisi air oranye. Bagaimana cara memindahkan air dari Gelas A ke Gelas B tanpa tercampur? Solusinya adalah menambahkan <strong>Gelas C</strong> kosong sebagai penampung sementara.</p>
+        <p class="small mb-2">Diketahui <strong>Gelas A</strong> berisi air tosca muda dan <strong>Gelas B</strong> berisi air tosca tua. Bagaimana cara memindahkan air dari Gelas A ke Gelas B tanpa tercampur? Solusinya adalah menambahkan <strong>Gelas C</strong> kosong sebagai penampung sementara.</p>
         <ol class="small mb-0">
           <li>Siapkan <strong>Gelas C</strong> dalam keadaan kosong sebagai penampung sementara.</li>
           <li>Tuangkan air dari <strong>Gelas A</strong> ke <strong>Gelas C</strong> (sekarang Gelas A menjadi kosong).</li>
@@ -87,8 +87,8 @@ const daftarSlide = [
 // SIMULASI 3D: MEMINDAHKAN / MENUKAR AIR GELAS A & B DENGAN GELAS C
 // (Diinisialisasi secara lazy saat panel Simulasi 3D pertama kali dibuka)
 // =========================================================================
-const WARNA_BIRU = 0x0ea5e9;
-const WARNA_ORANYE = 0xf97316;
+const WARNA_TOSCA_MUDA = 0x5eead4;
+const WARNA_TOSCA_TUA = 0x0f766e;
 
 let container, scene, camera, renderer;
 let gelasA, gelasB, gelasC, streamMesh;
@@ -143,7 +143,7 @@ function buatGelas3D(posX, judul, subjudul, warnaAir) {
 
   const liquidGeo = new THREE.CylinderGeometry(0.86, 0.76, 1.9, 32);
   const liquidMat = new THREE.MeshStandardMaterial({
-    color: warnaAir || 0x38bdf8, transparent: true, opacity: 0.88, roughness: 0.2
+    color: warnaAir || 0x5eead4, transparent: true, opacity: 0.88, roughness: 0.2
   });
   const liquidMesh = new THREE.Mesh(liquidGeo, liquidMat);
   liquidMesh.position.y = -0.25;
@@ -181,13 +181,13 @@ function initSimulasi1_1() {
   camera.position.set(0, 2.6, 10.5);
   camera.lookAt(0, 0.2, 0);
 
-  gelasA = buatGelas3D(-3.6, "GELAS A", "(Air Biru)", WARNA_BIRU);
-  gelasB = buatGelas3D(0, "GELAS B", "(Air Oranye)", WARNA_ORANYE);
+  gelasA = buatGelas3D(-3.6, "GELAS A", "(Air Tosca Muda)", WARNA_TOSCA_MUDA);
+  gelasB = buatGelas3D(0, "GELAS B", "(Air Tosca Tua)", WARNA_TOSCA_TUA);
   gelasC = buatGelas3D(3.6, "GELAS C", "(Sementara)", null);
 
   streamMesh = new THREE.Mesh(
     new THREE.CylinderGeometry(0.08, 0.08, 2.2, 16),
-    new THREE.MeshStandardMaterial({ color: WARNA_BIRU })
+    new THREE.MeshStandardMaterial({ color: WARNA_TOSCA_MUDA })
   );
   streamMesh.visible = false;
   scene.add(streamMesh);
@@ -263,20 +263,20 @@ async function jalankanSatuLangkah() {
 
   if (langkahSaatIni === 0) {
     await animasiTuang(
-      gelasA, gelasC, WARNA_BIRU,
-      "<strong>Langkah 1:</strong> Tuangkan air biru dari <strong>Gelas A</strong> ke <strong>Gelas C</strong> (penampung sementara). Sekarang Gelas A kosong."
+      gelasA, gelasC, WARNA_TOSCA_MUDA,
+      "<strong>Langkah 1:</strong> Tuangkan air tosca muda dari <strong>Gelas A</strong> ke <strong>Gelas C</strong> (penampung sementara). Sekarang Gelas A kosong."
     );
     langkahSaatIni = 1;
   } else if (langkahSaatIni === 1) {
     await animasiTuang(
-      gelasB, gelasA, WARNA_ORANYE,
-      "<strong>Langkah 2:</strong> Tuangkan air oranye dari <strong>Gelas B</strong> ke <strong>Gelas A</strong> yang sudah kosong. Sekarang Gelas B kosong."
+      gelasB, gelasA, WARNA_TOSCA_TUA,
+      "<strong>Langkah 2:</strong> Tuangkan air tosca tua dari <strong>Gelas B</strong> ke <strong>Gelas A</strong> yang sudah kosong. Sekarang Gelas B kosong."
     );
     langkahSaatIni = 2;
   } else if (langkahSaatIni === 2) {
     await animasiTuang(
-      gelasC, gelasB, WARNA_BIRU,
-      "<span class='text-success'><strong>Langkah 3 (Selesai!):</strong></span> Tuangkan air biru dari <strong>Gelas C</strong> ke <strong>Gelas B</strong>. Isi Gelas A dan B berhasil ditukar!"
+      gelasC, gelasB, WARNA_TOSCA_MUDA,
+      "<span class='text-success'><strong>Langkah 3 (Selesai!):</strong></span> Tuangkan air tosca muda dari <strong>Gelas C</strong> ke <strong>Gelas B</strong>. Isi Gelas A dan B berhasil ditukar!"
     );
     langkahSaatIni = 3;
   } else {
@@ -306,14 +306,14 @@ function resetGelas() {
     g.liquidMesh.position.y = -0.25;
   });
 
-  gelasA.liquidMesh.material.color.setHex(WARNA_BIRU);
+  gelasA.liquidMesh.material.color.setHex(WARNA_TOSCA_MUDA);
   gelasA.liquidMesh.visible = true;
 
-  gelasB.liquidMesh.material.color.setHex(WARNA_ORANYE);
+  gelasB.liquidMesh.material.color.setHex(WARNA_TOSCA_TUA);
   gelasB.liquidMesh.visible = true;
 
   gelasC.liquidMesh.visible = false;
 
   const infoEl = document.getElementById("info3d");
-  if (infoEl) infoEl.innerHTML = "Kondisi Awal: Gelas A berisi Air Biru, Gelas B berisi Air Oranye, dan Gelas C Kosong.";
+  if (infoEl) infoEl.innerHTML = "Kondisi Awal: Gelas A berisi Air Tosca Muda, Gelas B berisi Air Tosca Tua, dan Gelas C Kosong.";
 }
