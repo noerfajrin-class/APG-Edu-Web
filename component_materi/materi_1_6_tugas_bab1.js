@@ -20,11 +20,7 @@ const daftarSlide = [
         <p class="fs-5 text-dark mx-auto mb-3" style="max-width: 600px;">
           Saatnya menguji pemahaman Bab 1! Pada bagian ini terdapat <strong>Tugas Kelompok</strong> dan <strong>Tugas Individu</strong> yang keduanya berfokus pada perancangan <strong>Algoritma Deskriptif, Pseudocode, dan Flowchart</strong>.
         </p>
-        <div class="mt-3">
-          <span class="badge bg-primary-subtle text-primary px-3 py-2">
-            Klik tombol <strong>Selanjutnya</strong> untuk melihat detail tugas →
-          </span>
-        </div>
+
       </div>
     `
   },

@@ -16,11 +16,7 @@ const daftarSlide = [
         <p class="text-muted mx-auto mb-3" style="max-width: 580px;">
           Pada bagian ini, kita akan memahami <strong>pengertian pseudocode</strong>, <strong>perbedaannya dengan algoritma</strong>, <strong>3 struktur alur dasar</strong>, serta berbagai contoh perbandingan langsung antara <strong>Algoritma Deskriptif</strong> dan <strong>Pseudocode</strong>.
         </p>
-        <div class="mt-3">
-          <span class="badge bg-primary-subtle text-primary px-3 py-2">
-            Klik tombol <strong>Selanjutnya</strong> untuk mulai belajar →
-          </span>
-        </div>
+
       </div>
     `
   },

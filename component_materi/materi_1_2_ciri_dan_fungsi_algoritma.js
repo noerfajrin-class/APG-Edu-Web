@@ -14,11 +14,7 @@ const daftarSlide = [
         <p class="text-muted mx-auto mb-3" style="max-width: 560px;">
           Tidak semua urutan langkah bisa disebut algoritma. Pada bagian ini, kita akan mempelajari <strong>5 ciri utama</strong> menurut Donald Knuth serta <strong>fungsi penting</strong> algoritma dalam pemrograman.
         </p>
-        <div class="mt-3">
-          <span class="badge bg-primary-subtle text-primary px-3 py-2">
-            Klik tombol <strong>Selanjutnya</strong> untuk mulai belajar →
-          </span>
-        </div>
+
       </div>
     `
   },

@@ -27,11 +27,7 @@ const daftarSlide = [
         <p class="fs-5 text-dark mx-auto mb-3" style="max-width: 620px;">
           <strong>Sorting (Pengurutan)</strong> adalah proses menyusun sekumpulan data menjadi berurutan dari kecil ke besar (<em>Ascending</em>) atau besar ke kecil (<em>Descending</em>). Mari pelajari dua algoritma klasik: <strong>Bubble Sort</strong> dan <strong>Selection Sort</strong>.
         </p>
-        <div class="mt-3">
-          <span class="badge bg-primary-subtle text-primary px-3 py-2">
-            Klik tombol <strong>Selanjutnya</strong> untuk mulai belajar →
-          </span>
-        </div>
+
       </div>
     `
   },

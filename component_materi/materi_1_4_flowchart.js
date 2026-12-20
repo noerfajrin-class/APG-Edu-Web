@@ -15,11 +15,7 @@ const daftarSlide = [
         <p class="fs-5 text-dark mx-auto mb-3" style="max-width: 600px;">
           Bagaimana cara menggambarkan urutan langkah algoritma secara <strong>visual</strong> menggunakan simbol-simbol standar agar alur logikanya langsung terlihat jelas dalam sekali lihat?
         </p>
-        <div class="mt-3">
-          <span class="badge bg-primary-subtle text-primary px-3 py-2">
-            Klik tombol <strong>Selanjutnya</strong> untuk mulai belajar →
-          </span>
-        </div>
+
       </div>
     `
   },

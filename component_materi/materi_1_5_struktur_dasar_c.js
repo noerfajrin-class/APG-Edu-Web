@@ -20,11 +20,7 @@ const daftarSlide = [
         <p class="fs-5 text-dark mx-auto mb-3" style="max-width: 600px;">
           Instruksi di dalam Bahasa C ditulis berkelompok dalam <strong>function (fungsi)</strong>. Mari pelajari struktur fungsi utama <code>main()</code>, daftar <strong>Keyword ANSI C</strong>, serta penjelasan lengkap setiap fungsi pada <strong>6 Library (.h)</strong>.
         </p>
-        <div class="mt-3">
-          <span class="badge bg-primary-subtle text-primary px-3 py-2">
-            Klik tombol <strong>Selanjutnya</strong> untuk mulai belajar →
-          </span>
-        </div>
+
       </div>
     `
   },
