@@ -71,7 +71,7 @@ function renderSlide() {
   if (dotsEl) {
     let dotsHTML = "";
     for (let i = 0; i < slides.length; i++) {
-      dotsHTML += `<span class="step-dot ${i === slideAktif ? "active" : ""}" onclick="lompatSlide(${i})" title="Bagian ${i + 1}"></span>`;
+      dotsHTML += `<button class="step-dot ${i === slideAktif ? "active" : ""}" onclick="lompatSlide(${i})" title="Bagian ${i + 1}" aria-current="${i === slideAktif ? 'step' : 'false'}"></button>`;
     }
     dotsEl.innerHTML = dotsHTML;
   }
@@ -81,15 +81,17 @@ function gantiSlide(arah) {
   const slides = getSlidesAktif();
   if (!slides.length) return;
   const baru = slideAktif + arah;
-  if (baru >= 0 && baru < slides.length) {
-    slideAktif = baru;
-    renderSlide();
-  }
+  if (baru === slides.length) window.location.assign("index.html");
+  else if (baru >= 0 && baru < slides.length) lompatSlide(baru);
 }
 
 function lompatSlide(idx) {
   slideAktif = idx;
   renderSlide();
+  const card = document.getElementById("materiCard");
+  if (card && window.innerWidth < 768 && card.getBoundingClientRect().top < 0) {
+    card.scrollIntoView({ block: "start" });
+  }
 }
 
 function loadScript(src) {

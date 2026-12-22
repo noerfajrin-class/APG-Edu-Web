@@ -240,17 +240,17 @@ document.addEventListener("DOMContentLoaded", function () {
               <i class="bi bi-list fs-5"></i>
             </button>
             <a class="navbar-brand fw-bold mb-0 d-flex align-items-center" href="${prefix}index.html">
-              <i class="bi bi-cpu-fill text-primary me-2"></i> <span class="d-none d-sm-inline">Halaman Belajar</span>
+              <i class="bi bi-cpu-fill text-primary me-2"></i><span class="d-sm-none">APG</span><span class="d-none d-sm-inline">Halaman Belajar</span>
             </a>
           </div>
           <div class="d-flex align-items-center gap-2">
             <a href="${prefix}flowchart.html" class="btn btn-sm ${isFlowchartActive ? "btn-primary" : "btn-outline-light"} d-flex align-items-center" title="Live Flow Chart">
               <i class="bi bi-diagram-3-fill me-sm-1"></i>
-              <span class="d-none d-sm-inline">Live Flow Chart</span>
+              <span class="d-sm-none">Flowchart</span><span class="d-none d-sm-inline">Live Flow Chart</span>
             </a>
             <a href="${prefix}compiler.html" class="btn btn-sm ${isCompilerActive ? "btn-primary" : "btn-outline-light"} d-flex align-items-center" title="Live Code Compiler">
               <i class="bi bi-terminal-fill me-sm-1"></i>
-              <span class="d-none d-sm-inline">Live Code Compiler</span>
+              <span class="d-sm-none">Compiler</span><span class="d-none d-sm-inline">Live Code Compiler</span>
             </a>
             <span class="navbar-text text-light small d-none d-md-inline border-start border-secondary ps-3 ms-1">
               Noer Fajrin

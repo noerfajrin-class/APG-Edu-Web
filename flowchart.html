@@ -14,6 +14,11 @@
 
   <main class="fc-shell">
     <!-- Toolbar Atas -->
+    <div class="d-flex d-lg-none gap-2 p-2 bg-white border-bottom">
+      <button class="btn btn-outline-secondary flex-fill" data-bs-toggle="collapse" data-bs-target="#fcTools" aria-controls="fcTools" aria-expanded="false"><i class="bi bi-tools"></i> Alat & PDF</button>
+      <button class="btn btn-outline-primary flex-fill" data-bs-toggle="offcanvas" data-bs-target="#fcProperties" aria-controls="fcProperties"><i class="bi bi-sliders"></i> Properti</button>
+    </div>
+    <div class="collapse d-lg-block" id="fcTools">
     <div class="fc-toolbar">
       <div class="d-flex flex-wrap align-items-center gap-2">
         <span class="fw-bold text-dark d-flex align-items-center me-1">
@@ -88,6 +93,7 @@
     </div>
 
     <!-- Area Kerja: Palet Kiri + Kanvas Tengah + Panel Properti Kanan -->
+    </div>
     <div class="fc-body">
       <!-- Palet Bentuk Flowchart -->
       <aside class="fc-palette">
@@ -166,13 +172,14 @@
           <div class="text-center p-4">
             <i class="bi bi-diagram-3 text-primary fs-1 d-block mb-2 opacity-75"></i>
             <div class="fw-semibold text-dark mb-1">Kanvas Siap Digunakan</div>
-            <div class="small text-muted">Klik atau seret simbol dari panel kiri untuk mulai membuat flowchart, atau pilih menu <strong>Contoh</strong> di atas.</div>
+            <div class="small text-muted">Pilih simbol dari daftar untuk mulai membuat flowchart, atau pilih menu <strong>Contoh</strong> di atas.</div>
           </div>
         </div>
       </section>
 
       <!-- Panel Properti Kanan -->
-      <aside class="fc-properties">
+      <aside class="fc-properties offcanvas-lg offcanvas-end" id="fcProperties" tabindex="-1" aria-label="Properti">
+        <button class="btn-close d-lg-none align-self-end" data-bs-dismiss="offcanvas" data-bs-target="#fcProperties" aria-label="Tutup"></button>
         <div class="small fw-bold text-uppercase text-muted mb-2">Properti</div>
 
         <div id="fcPropEmpty" class="small text-muted border rounded p-3 bg-light">
@@ -190,7 +197,7 @@
           </div>
           <div class="alert alert-light border py-2 px-2 small text-muted mb-3">
             <i class="bi bi-arrows-angle-expand text-primary me-1"></i>
-            Tarik <strong>sudut kanan bawah</strong> simbol dengan mouse untuk mengubah ukuran.
+            Tarik <strong>sudut kanan bawah</strong> simbol untuk mengubah ukuran.
           </div>
           <div class="d-grid gap-2">
             <button type="button" class="btn btn-outline-primary btn-sm" onclick="mulaiSambungDariTerpilih()">
